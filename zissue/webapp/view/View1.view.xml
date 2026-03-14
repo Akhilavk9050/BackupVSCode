@@ -1,0 +1,50 @@
+<mvc:View
+    controllerName="com.issue.fiori.zissue.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page title="Create App">
+        <VBox class="sapUiMediumMargin">
+            <Input
+                id="idInput"
+                placeholder="Enter ID"
+            />
+            <Input
+                id="nameInput"
+                placeholder="Enter Name"
+            />
+            <Input
+                id="cityInput"
+                placeholder="Enter City"
+            />
+            <Button
+                text="AddEmployee"
+                press="onAdd"
+            />
+            <Toolbar />
+            <Table items="{/employees}">
+                <columns>
+                    <Column>
+                        <Text text="ID" />
+                    </Column>
+                    <Column>
+                        <Text text="Name" />
+                    </Column>
+                    <Column>
+                        <Text text="City" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{id}" />
+                            <Text text="{name}" />
+                            <Text text="{city}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </VBox>
+    </Page>
+</mvc:View>

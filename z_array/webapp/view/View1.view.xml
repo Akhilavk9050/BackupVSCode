@@ -1,0 +1,16 @@
+<mvc:View controllerName="zarray.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <VBox class="sapUiSmallMargin">
+    <Input id="inputName" placeholder="Enter Employee Name"></Input>
+    <Button text="Add Employee" press="onAddEmployee"></Button>
+    <List id="employeeList" items="{empModel>/employees}">
+    <StandardListItem title="{empModel>name}"></StandardListItem>
+    </List>
+    
+    
+    
+    </VBox>
+    </Page>
+</mvc:View>

@@ -1,0 +1,30 @@
+<mvc:View controllerName="zbeginnerprac.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <VBox class="sapUiSmallMargin">
+       <Label text="Name" />
+        <Input id="inputName" placeholder="Enter name" />
+
+        <Label text="Age" />
+        <Input id="inputAge" placeholder="Enter age" type="Number" />
+
+        <Button text="Add Student" press="onAddStudent" class="sapUiSmallMarginTop" />
+
+        <Table id="studentTable" items="{ModelData>/students}" class="sapUiSmallMarginTop">
+            <columns>
+                <Column><Text text="Name" /></Column>
+                <Column><Text text="Age" /></Column>
+                <Column><Text text="Actions" /></Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Input value="{ModelData>Name}" />
+                        <Input value="{ModelData>Age}" type="Number" />
+                        <Button text="Delete" press="onDeleteStudent" type="Reject" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </VBox>
+</mvc:View>

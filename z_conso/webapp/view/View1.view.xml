@@ -1,0 +1,8 @@
+<mvc:View controllerName="zconso.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Input id="Num" placeholder="Enter Text"></Input>
+    <Button text="Number" press="onPress"/>
+    </Page>
+</mvc:View>

@@ -1,0 +1,130 @@
+<mvc:View
+    controllerName="expapp.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="Wildlife Sightings Manager"
+    >
+        <content>
+            <Toolbar>
+                <Title
+                    level="H4"
+                    text="Sightings"
+                />
+                <SearchField
+                    id="searchField"
+                    search=".onSearch"
+                    width="40%"
+                    placeholder="Search species or location"
+                />
+                <ToolbarSpacer />
+                <Select
+                    id="filterSpecies"
+                    change=".onFilterSpecies"
+                    width="150px"
+                    class="sapUiSmallMarginBottom"
+                    selectedKey="{viewModel>/selectedSpecies}"
+                >
+                    <items>
+                        <core:Item
+                            key=""
+                            text="All species"
+                        />
+                    </items>
+                </Select>
+                <Button
+                    id="btnExport"
+                    icon="sap-icon://download"
+                    text="Export CSV"
+                    press=".onExportCSV"
+                />
+
+                <Button
+                    id="btnAdd"
+                    icon="sap-icon://add"
+                    text="Add Sighting"
+                    press=".onOpenAdd"
+                />
+            </Toolbar>
+            <Table
+                id="speciestable"
+                inset="false"
+                noDataText="No sightings — click Add Sighting to create one."
+                items="{sight>/Sightings}"
+            >
+                <headerToolbar>
+                    <Toolbar>
+                        <Title
+                            text="Sightings list"
+                            level="H6"
+                        />
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+                    <!-- no sortProperty here -->
+                    <Column>
+                        <Text text="Species" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Count" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Location" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Date" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Notes" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Actions" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem
+                        type="Active"
+                        press=".onRowPress"
+                    >
+                        <cells>
+                            <Text text="{sight>species}" />
+                            <!-- use textAlign, not hAlign -->
+                            <Text
+                                text="{sight>count}"
+                                textAlign="Center"
+                            />
+                            <Text text="{sight>location}" />
+                            <Text text="{sight>date}" />
+                            <Text
+                                text="{sight>notes}"
+                                wrapping="true"
+                            />
+                            <HBox class="sapUiSmallMarginBegin">
+                                <Button
+                                    icon="sap-icon://edit"
+                                    type="Transparent"
+                                    press=".onOpenEdit"
+                                />
+                                <Button
+                                    icon="sap-icon://delete"
+                                    type="Reject"
+                                    press=".onDelete"
+                                />
+                            </HBox>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

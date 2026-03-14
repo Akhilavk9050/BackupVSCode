@@ -1,0 +1,50 @@
+<mvc:View
+    controllerName="zbrowseorder.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page title="Orders ({ModelData>/orders/length})">
+        <content>
+            <VBox class="sapUiTinyMarginTop sapUiTinyMarginEnd">
+                <SearchField
+                    id="search"
+                    placeholder="Search Orders"
+                    width="100%"
+                    search=".onSearch"
+                    class="sapUiSmallMarginBottom"
+                />
+            </VBox>
+
+            <List
+                id="orderList"
+                items="{ModelData>/orders}"
+                mode="SingleSelectMaster"
+                itemPress=".onItemPress"
+            >
+                <items>
+                    <ObjectListItem
+                        title="{ModelData>OrderID}"
+                        number="{ModelData>DeliveryDate}"
+                        numberUnit=""
+                        icon="sap-icon://shipping-status"
+                        type="Active"
+                        intro="{ModelData>CustomerName}"
+                        press=".onItemPress"
+                    >
+                        <firstStatus>
+                            <ObjectStatus
+                                text="{= ${ModelData>ShippedDate} > '25 Nov 2016' ? 'Urgent' : 'In time' }"
+                                state="{= ${ModelData>ShippedDate} > '25 Nov 2016' ? 'Error' : 'Success' }"
+                            />
+                        </firstStatus>
+                        <attributes>
+                            <ObjectAttribute
+                                text="Shipped: {ModelData>ShippedDate}"
+                            />
+                        </attributes>
+                    </ObjectListItem>
+                </items>
+            </List>
+        </content>
+    </Page>
+</mvc:View>

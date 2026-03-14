@@ -1,0 +1,7 @@
+{
+    "sap.app": {
+        "id": "myfirstproject.webapp",
+        "type": "application"
+        
+    }
+}

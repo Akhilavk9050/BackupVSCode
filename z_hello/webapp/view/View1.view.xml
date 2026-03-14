@@ -1,0 +1,9 @@
+<mvc:View controllerName="zhello.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+   <Input id="Num1" placeholder="Number1"></Input>
+   <Input id="Num2" placeholder="Number2"></Input>
+<Button text="ADD" press="onPress"></Button>
+    </Page>
+</mvc:View>

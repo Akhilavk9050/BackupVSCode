@@ -1,0 +1,30 @@
+<mvc:View
+    controllerName="inpfield.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="SimpleTask"
+    >
+        <content>
+            <Input
+                id="myinput"
+                placeholder="Enter Something"
+            />
+            <Button
+                text="Show Text"
+                press=".onShowText"
+            />
+            <Input
+                id="myInput1"
+                placeholder="Value"
+            />
+            <Text id="text1" text="Akhila" />
+            <Button
+                text="Show Text"
+                press=".onShowText1"
+            />
+        </content>
+    </Page>
+</mvc:View>

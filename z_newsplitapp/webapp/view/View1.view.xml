@@ -1,0 +1,80 @@
+<mvc:View controllerName="znewsplitapp.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+     xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+    <Page id="page" title="{i18n>title}">
+
+      <SplitApp
+        id="SplitAppDemo"
+        initialDetail="detail"
+        initialMaster="master">
+
+        <masterPages>
+        <Page >
+            <subHeader>
+            <OverflowToolbar>
+                <SearchField liveChange=".onSearch" width="100%" />
+            </OverflowToolbar>
+        </subHeader>
+                <List
+        id="ShortProductList"
+        headerText="Products"
+        items="{oModelData>/ProductDetail}"
+        itemPress=".onSelectProduct">
+        <items>
+            <StandardListItem
+                        title="{oModelData>name}"
+                        description="{oModelData>category}"
+                        info="{oModelData>price}"
+                        infoState="Success"
+                        icon="sap-icon://product"
+                        type="Active" />
+                        
+                        </items>
+    </List>
+    </Page>
+        </masterPages>
+         <detailPages>
+            <Page id="detailPage" title="{selectedProduct>/name}">
+                <ObjectHeader
+                    title="{selectedProduct>/name}"
+                    number="{selectedProduct>/price}"
+                    numberUnit="{selectedProduct>/currency}">
+                    <statuses>
+                        <ObjectStatus
+                            text="{selectedProduct>/stockStatus}"
+                            state="{= ${selectedProduct>/stockStatus}
+=== 'In Stock' ? 'Success' : 'Error'}"/>
+                    </statuses>
+                </ObjectHeader>
+                <VBox>
+                    <Panel headerText="General Information">
+                        <Label text="Product ID:" design="Bold"/>
+                        <Text text="{selectedProduct>/id}"/>
+                        <Label text="Description:" design="Bold"/>
+                        <Text text="{selectedProduct>/description}"/>
+                        <Label text="Supplier:" design="Bold"/>
+                        <Text text="{selectedProduct>/supplier}"/>
+                        <Label text="Rating:" design="Bold"/>
+                        <RatingIndicator
+value="{selectedProduct>/rating}" maxValue="5" displayOnly="true"/>
+                        <Text text="({selectedProduct>/reviews} Reviews)"/>
+                    </Panel>
+                    <Panel headerText="Technical Data">
+                        <Label text="Unit of Measure:" design="Bold"/>
+                        <Text text="{selectedProduct>/unitOfMeasure}"/>
+                        <Label text="Length:" design="Bold"/>
+                        <Text text="{selectedProduct>/length}"/>
+                        <Label text="Width:" design="Bold"/>
+                        <Text text="{selectedProduct>/width}"/>
+                        <Label text="Height:" design="Bold"/>
+                        <Text text="{selectedProduct>/height}"/>
+                        <Label text="Weight:" design="Bold"/>
+                        <Text text="{selectedProduct>/weight} kg"/>
+                    </Panel>
+                </VBox>
+            </Page>
+        </detailPages>
+    </SplitApp>
+    </Page>
+</mvc:View>

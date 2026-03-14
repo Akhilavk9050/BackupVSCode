@@ -1,0 +1,50 @@
+<mvc:View controllerName="filterbar.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+     xmlns:core="sap.ui.core">
+     <VBox class="sapUiSmallMargin">
+    <!-- Filter Bar -->
+    <HBox>
+      <Label text="Name:" class="sapUiTinyMarginEnd"/>
+      <Input id="nameFilter" width="200px" />
+
+      <Label text="Category:" class="sapUiTinyMarginStart sapUiTinyMarginEnd"/>
+      <ComboBox id="categoryFilter" width="200px" items="{
+        path: 'oModel>/aSalesData',
+        parameters: { distinct: true }
+      }">
+        <core:Item key="{oModel>Category}" text="{oModel>Category}" />
+      </ComboBox>
+
+      <Label text="SupplierName:" class="sapUiTinyMarginStart sapUiTinyMarginEnd"/>
+      <ComboBox id="supplierFilter" width="200px" items="{
+        path: 'oModel>/aSalesData',
+        parameters: { distinct: true }
+      }">
+        <core:Item key="{oModel>SupplierName}" text="{oModel>SupplierName}" />
+      </ComboBox>
+
+      <Button text="Go" press="onFilterGoPress" class="sapUiTinyMarginStart"/>
+    </HBox>
+
+    <!-- Table -->
+    <Table id="idProductsTable" items="{oModel>/aSalesData}">
+      <columns>
+        <Column><Text text="Name"/></Column>
+        <Column><Text text="Category"/></Column>
+        <Column><Text text="SupplierName"/></Column>
+        <Column><Text text="Sales"/></Column>
+      </columns>
+      <items>
+        <ColumnListItem>
+          <cells>
+            <Text text="{oModel>Name}" />
+            <Text text="{oModel>Category}" />
+            <Text text="{oModel>SupplierName}" />
+            <Text text="{oModel>Sales}" />
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+  </VBox>
+</mvc:View>

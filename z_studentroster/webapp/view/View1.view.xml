@@ -1,0 +1,31 @@
+<mvc:View
+    xmlns:cards="sap.f.cards"
+    controllerName="zstudentroster.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="Student Roster"
+    >
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <Label text="name" />
+                <Input
+                    placeholder="Enter Name"
+                    value="{/profile/name}"
+                />
+                <Label text="City" />
+
+                <Input
+                    placeholder="Enter City"
+                    value="{/profile/city}"
+                />
+                <Toolbar />
+                <Text text="Profile Details:" />
+                <Text text="{/profile/name}" />
+                <Text text="{/profile/city}" />
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,46 @@
+<mvc:View
+    controllerName="zsimplegpt.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <Input
+            id="inpName"
+            placeholder="Name"
+        />
+        <Input
+            id="inpAge"
+            placeholder="Age"
+        />
+        <Button
+            text="Add"
+            press="onAdd"
+        />
+        <Table
+            id="StudentTable"
+            items="{/students}"
+            mode="SingleSelect"
+            selectionChange="onSelectionChange"
+        >
+            <columns>
+                <Column>
+                    <Text text="Name" />
+                </Column>
+                <Column>
+                    <Text text="Age" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem id="_IDGenColumnListItem">
+                    <cells>
+                        <Text text="{name}" />
+                        <Text text="{age}" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Page>
+</mvc:View>

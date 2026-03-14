@@ -1,0 +1,167 @@
+<mvc:View
+    controllerName="ztableheader.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:svm="sap.ui.comp.smartvariants"
+>
+    <f:DynamicPage class="sapUiSizeCompact">
+        <f:title>
+            <f:DynamicPageTitle headerExpanded="true">
+                <f:heading>
+                    <svm:SmartVariantManagement
+                        id="svm"
+                        showExecuteOnSelection="true"
+                    />
+                </f:heading>
+                <f:expandedContent>
+                    <Label
+                        id="expandedLabel"
+                        text="No filters active"
+                    />
+                </f:expandedContent>
+                <f:snappedContent>
+                    <Label
+                        id="snappedLabel"
+                        text="No filters active"
+                    />
+                </f:snappedContent>
+                <f:heading>
+                    <Title text="Employee Table with FilterBar" />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader>
+                <f:content>
+                    <fb:FilterBar
+                        id="filterbar"
+                        useToolbar="false"
+                        search=".onGoPress"
+                        filterChange=".onFilterChange"
+                    >
+                        <fb:filterGroupItems>
+                            <!-- GRADE -->
+                            <fb:FilterGroupItem
+                                name="Grade"
+                                label="Grade"
+                                groupName="Basic"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiComboBox
+                                        id="GradeMCB"
+                                        items="{employee>/Filters/Grades}"
+                                    >
+                                        <core:Item
+                                            key="{employee>key}"
+                                            text="{employee>text}"
+                                        />
+                                    </MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <!-- ROLE -->
+                            <fb:FilterGroupItem
+                                name="Role"
+                                label="Role"
+                                groupName="Basic"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiComboBox
+                                        id="roleMCB"
+                                        items="{employee>/Filters/Roles}"
+                                    >
+                                        <core:Item
+                                            key="{employee>key}"
+                                            text="{employee>text}"
+                                        />
+                                    </MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <!-- COMPANY -->
+                            <fb:FilterGroupItem
+                                name="Company"
+                                label="Company"
+                                groupName="Basic"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiComboBox
+                                        id="CompanyMCB"
+                                        items="{employee>/Filters/Companies}"
+                                    >
+                                        <core:Item
+                                            key="{employee>key}"
+                                            text="{employee>text}"
+                                        />
+                                    </MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <Table
+                id="empTable"
+                items="{employee>/Employees}"
+                inset="false"
+            >
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="Employee Details" />
+                        <ToolbarSpacer />
+                        <Button
+                            text="Create"
+                            type="Emphasized"
+                            press=".onCreate"
+                        />
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column>
+                        <Text text="Emp No" />
+                    </Column>
+                    <Column>
+                        <Text text="Emp Name" />
+                    </Column>
+                    <Column>
+                        <Text text="Date of Joining" />
+                    </Column>
+                    <Column>
+                        <Text text="Grade" />
+                    </Column>
+                    <Column>
+                        <Text text="Role" />
+                    </Column>
+                    <Column>
+                        <Text text="Company" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem
+                        type="Navigation"
+                        press=".onRowPress"
+                    >
+                        <cells>
+                            <Text text="{employee>EmpNo}" />
+                            <Text text="{employee>EmpName}" />
+                            <Text text="{employee>DateOfJoining}" />
+                            <Text text="{employee>Grade}" />
+                            <Text text="{employee>Role}" />
+                            <Text text="{employee>Company}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

@@ -1,0 +1,241 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Dialog
+        title="Employee Details"
+        contentWidth="auto"
+        draggable="true"
+        resizable="true"
+        afterClose=".onDialogAfterClose"
+    >
+        <content>
+            <f:SimpleForm
+                editable="false"
+                layout="ColumnLayout"
+                columnsM="2"
+                columnsL="2"
+            >
+                <!-- labelSpanXL="3"
+                labelSpanL="3"
+                labelSpanM="4"
+                labelSpanS="12"
+                columnsXL="2"
+                columnsL="2"
+                columnsM="2"
+                singleContainerFullSize="false" -->
+
+                <f:content>
+                    <!-- ================= BASIC DETAILS ================= -->
+                    <!-- <Title
+                        text="Basic Details"
+                        level="H5"
+                    /> -->
+
+                    <Label text="Employee No" />
+                    <Input
+                        value="{employee>/Form/EmpNo}"
+                        liveChange=".onEmpNoChange"
+                        placeholder="Enter Employee Number"
+                        required="true"
+                    />
+
+                    <Label text="Employee Name" />
+                    <Input
+                        value="{employee>/Form/EmpName}"
+                        liveChange=".onEmpNameChange"
+                        placeholder="Enter Full Name"
+                        required="true"
+                    />
+
+                    <Label text="Date of Joining" />
+                    <DatePicker
+                        value="{employee>/Form/DateOfJoining}"
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        change=".onDOJChange"
+
+
+                    />
+
+                    <Label text="Date of Birth" />
+                    <DatePicker
+                        value="{employee>/Form/DOB}"
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        change=".onDOBChange"
+                    />
+
+                    <Label text="Gender" />
+                    <Select selectedKey="{employee>/Form/Gender}">
+                        <items>
+                            <core:Item
+                                key="M"
+                                text="Male"
+                            />
+                            <core:Item
+                                key="F"
+                                text="Female"
+                            />
+                            <core:Item
+                                key="O"
+                                text="Other"
+                            />
+                        </items>
+                    </Select>
+
+                    <!-- ================= JOB DETAILS ================= -->
+                    <!-- <Title
+                        text="Job Details"
+                        level="H5"
+                    /> -->
+
+                    <Label text="Grade" />
+                    <ComboBox
+                        items="{employee>/Filters/Grades}"
+                        selectedKey="{employee>/Form/Grade}"
+                    >
+                        <core:Item
+                            key="{employee>key}"
+                            text="{employee>text}"
+                        />
+                    </ComboBox>
+
+                    <Label text="Role" />
+                    <ComboBox
+                        items="{employee>/Filters/Roles}"
+                        selectedKey="{employee>/Form/Role}"
+                    >
+                        <core:Item
+                            key="{employee>key}"
+                            text="{employee>text}"
+                        />
+                    </ComboBox>
+
+                    <Label text="Department" />
+                    <Input value="{employee>/Form/Department}"
+                    required="true"/>
+
+
+                    <Label text="Company" />
+                    <ComboBox
+                        items="{employee>/Filters/Companies}"
+                        selectedKey="{employee>/Form/Company}"
+
+                    >
+                        <core:Item
+                            key="{employee>key}"
+                            text="{employee>text}"
+                        />
+                    </ComboBox>
+
+                    <Label text="Employment Type" />
+                    <Select selectedKey="{employee>/Form/EmploymentType}">
+                        <items>
+                            <core:Item
+                                key="Permanent"
+                                text="Permanent"
+                            />
+                            <core:Item
+                                key="Contract"
+                                text="Contract"
+                            />
+                            <core:Item
+                                key="Intern"
+                                text="Intern"
+                            />
+                        </items>
+                    </Select>
+
+                    <!-- ================= CONTACT DETAILS ================= -->
+                    <!-- <Title
+                        text="Contact Details"
+                        level="H5"
+                    /> -->
+
+                    <Label text="Email" />
+                    <Input
+                        type="Email"
+                        value="{employee>/Form/Email}"
+                        liveChange=".onEmailChange"
+                        placeholder="Enter Email Address"
+                        required="true"
+                    />
+
+                    <Label text="Phone" />
+                    <Input
+                        type="Tel"
+                        value="{employee>/Form/Phone}"
+                        liveChange=".onPhoneChange"
+                        placeholder="Enter Phone Number"
+                        required="true"
+                    />
+
+
+                    <Label text="Emergency Contact" />
+                    <Input
+                        type="Tel"
+                        value="{employee>/Form/EmergencyPhone}"
+                        placeholder="Enter Emergency Contact Number"
+                        required="true"
+                    />
+
+                    <Label text="Address" />
+                    <TextArea
+                        value="{employee>/Form/Address}"
+                        rows="3"
+                        placeholder="Enter Address"
+                    />
+                    <Label text="State" />
+
+
+                    <ComboBox
+                        id="stateCombo"
+                        items="{employee>/States}"
+                        selectedKey="{employee>/Form/State}"
+                        change=".onStateChange"
+                        required="true"
+                    >
+                        <core:Item
+                            key="{employee>key}"
+                            text="{employee>text}"
+                        />
+                    </ComboBox>
+                    <Label text="City" />
+
+                    <ComboBox
+                        id="cityCombo"
+                        items="{employee>/Cities}"
+                        selectedKey="{employee>/Form/City}"
+                        required="true"
+                    >
+                        <core:Item
+                            key="{employee>key}"
+                            text="{employee>text}"
+                        />
+                    </ComboBox>
+
+                    <Label text="Pincode" />
+                    <Input value="{employee>/Form/Pincode}" placeholder="Enter Pincode" />
+                </f:content>
+            </f:SimpleForm>
+        </content>
+
+        <buttons>
+            <Button
+                text="Reset"
+                press=".onReset"
+            />
+            <Button
+                text="Cancel"
+                press=".onCancel"
+            />
+            <Button
+                text="Add"
+                type="Emphasized"
+                press=".onAdd"
+            />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

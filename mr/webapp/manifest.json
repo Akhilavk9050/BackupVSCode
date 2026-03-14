@@ -1,0 +1,30 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "com.emc.fin.ap",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": { "version": "0.0.1" },
+    "title": "MR App",
+    "description": "Minimal OpenUI5 app for mr"
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.142.1",
+      "libs": { "sap.m": {}, "sap.ui.core": {} }
+    },
+    "resourceRoots": {
+      "com.emc.fin.ap": "./"
+    },
+    "rootView": {
+      "viewName": "com.emc.fin.ap.view.App",
+      "type": "XML",
+      "id": "idRootView",
+      "async": true
+    }
+  }
+}

@@ -1,0 +1,44 @@
+<mvc:View
+    controllerName="standardlistitem.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <subHeader>
+            <Toolbar>
+                <SearchField
+                    width="90%"
+                    search="onSearch"
+                />
+                <Text text="Search" />
+            </Toolbar>
+        </subHeader>
+        <content>
+            <List
+                id="list"
+                enableBusyIndicator="true"
+                headerText="Products"
+                growing="true"
+                items="{ModelData>/ProductCollection}"
+                mode="MultiSelect"
+            >
+                <StandardListItem
+                    title="{ModelData>Name}"
+                    description="{ModelData>ProductId}"
+                    icon="{ModelData>Product}"
+                    iconDensityAware="false"
+                    iconInset="false"
+                    type="Active"
+                    press="onPress"
+                />
+            </List>
+            <Button
+                text="Delete"
+                press="onDelete"
+            />
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,15 @@
+<mvc:View
+    controllerName="zbootcampday1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+    <Input value="{/profile/name}" />
+    <Input value="{/profile/city}" />
+    <Text text="{/profile/name}" />
+    <Text text="{/profile/city}" />
+    </Page>
+</mvc:View>

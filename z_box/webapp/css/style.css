@@ -1,0 +1,26 @@
+/* Enter your custom styles here */
+.employeeBoxRed {
+  border: 2px solid red;
+  padding: 10px;
+  border-radius: 8px;
+  margin-right: 10px;
+}
+
+.employeeBoxGreen {
+  background-color: #e1f7e1;
+  padding: 10px;
+  border-radius: 8px;
+  margin-right: 10px;
+}
+
+.employeeBoxBlue {
+  border: 2px dashed blue;
+  padding: 10px;
+  border-radius: 8px;
+}
+.employeeBoxBlue {
+    background-color: #cce5ff; /* light blue */
+    padding: 10px;
+    border-radius: 8px;
+    margin-right: 10px;
+}

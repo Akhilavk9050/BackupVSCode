@@ -1,0 +1,10 @@
+<mvc:View controllerName="zfactorial.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Label text="Enter a Number:"></Label>
+    <Input id="factorialInput" placeholder="Enter a number"/>
+    <Button text="Calculate Factorial" press=".onCalculateFactorial"/>
+    <Text id="resultText" text="Factorial:"/>
+    </Page>
+</mvc:View>

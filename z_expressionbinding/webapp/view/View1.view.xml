@@ -1,0 +1,8 @@
+<mvc:View controllerName="zexpressionbinding.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Input value="{ModelData>/age}" placeholder="Enter Your Age" type="Number"></Input>
+    <Text text="{=%{age}=>18 ? 'Adult':Minor}"></Text>
+    </Page>
+</mvc:View>

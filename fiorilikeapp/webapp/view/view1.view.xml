@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="com.emc.fin.ap.controller.View1"
+    displayBlock="true"
+>
+    <Page title="View 1">
+        <content>
+            <Text text="This is View 1" />
+            <Button
+                text="Go to View 2"
+                press="onNext"
+            />
+        </content>
+    </Page>
+</mvc:View>

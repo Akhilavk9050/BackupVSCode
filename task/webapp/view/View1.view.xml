@@ -1,0 +1,126 @@
+<mvc:View controllerName="task.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m" xmlns:f="sap.ui.layout.form"
+  xmlns:core="sap.ui.core">
+  
+    
+  <!-- App Layout -->
+  <VBox class="sapUiSmallMargin">
+    
+    <!-- Search Bar -->
+    <SearchField
+      width="50%"
+      placeholder="Search by name..."
+      liveChange=".onSearch" />
+
+    <!-- Employee Table -->
+    <Table
+      id="employeeTable"
+      items="{
+        path: 'employeeModel>/employees',
+        sorter: { path: 'name' }
+      }"
+      mode="SingleSelectMaster"
+      selectionChange=".onRowSelect">
+      
+      <columns>
+        <Column sortProperty="name">
+          <Text text="Name" />
+        </Column>
+        <Column filterProperty="role">
+          <Text text="Role" />
+        </Column>
+        <Column>
+          <Text text="Salary" />
+        </Column>
+        <Column>
+          <Text text="Join Date" />
+        </Column>
+      </columns>
+
+      <items>
+        <ColumnListItem>
+          <cells>
+            <Text text="{employeeModel>name}" />
+            <Text text="{employeeModel>role}" />
+            <Text text="{employeeModel>salary}" />
+            <Text text="{= ${employeeModel>joinDate} ? ${employeeModel>joinDate}.substring(0,10) : '' }" />
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+
+    <!-- Employee Form -->
+    <Panel
+      headerText="Employee Details"
+      visible="{ui>/formVisible}"
+      expandable="true"
+      expanded="true"
+      class="sapUiResponsiveMargin">
+      
+      <f:SimpleForm
+        editable="true"
+        layout="ResponsiveGridLayout"
+        labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12"
+        emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0"
+        columnsXL="1" columnsL="1" columnsM="1"
+        singleContainerFullSize="false">
+
+        <!-- ID -->
+        <Label text="Employee ID" />
+        <Input value="{employeeModel>id}" editable="false" />
+
+        <!-- Name -->
+        <Label text="Name" />
+        <Input value="{employeeModel>name}" change=".onFieldChange" liveChange=".onFieldChange" />
+
+        <!-- Role -->
+        <Label text="Role" />
+        <ComboBox
+          selectedKey="{employeeModel>role}"
+          change=".onRoleChange">
+          <items>
+            <core:Item key="Developer" text="Developer" />
+            <core:Item key="Manager" text="Manager" />
+            <core:Item key="Tester" text="Tester" />
+            <core:Item key="Intern" text="Intern" />
+          </items>
+        </ComboBox>
+
+        <!-- Salary -->
+        <Label text="Salary" />
+        <Input
+          value="{employeeModel>salary}"
+          type="Number"
+          change=".onFieldChange"
+          editable="{= ${employeeModel>role} !== 'Manager' }" />
+
+        <!-- Join Date -->
+        <Label text="Join Date" />
+        <DatePicker
+          value="{employeeModel>joinDate}"
+          change=".onFieldChange"
+          displayFormat="dd MMM yyyy"
+          valueFormat="yyyy-MM-dd" />
+
+        <!-- Gender -->
+        <Label text="Gender" />
+        <RadioButtonGroup selectedIndex="{employeeModel>genderIndex}" select=".onFieldChange">
+          <buttons>
+            <RadioButton text="Male" />
+            <RadioButton text="Female" />
+          </buttons>
+        </RadioButtonGroup>
+      </f:SimpleForm>
+<!-- Save Button --> 
+<HBox class="sapUiSmallMarginTop">
+        <Button
+          text="Save"
+          type="Emphasized"
+          enabled="{ui>/hasChanges}"
+          press=".onSave" />
+        <BusyIndicator visible="{ui>/isBusy}" class="sapUiSmallMarginBegin" />
+      </HBox>
+    </Panel>
+  </VBox>
+</mvc:View>

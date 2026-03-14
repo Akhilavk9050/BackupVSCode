@@ -1,0 +1,14 @@
+<mvc:View controllerName="zstring2.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <VBox class="sapUiSmallMargin">
+        <Title text="Reverse String in SAPUI5" level="H1"/>
+
+        <Label text="Enter Text:"/>
+        <Input id="txtInput" placeholder="Type something..."/>
+
+        <Button text="Reverse String" press=".onReverse" class="sapUiSmallMarginTop"/>
+        
+        <Text id="txtOutput" text="" class="sapUiSmallMarginTop"/>
+    </VBox>
+</mvc:View>

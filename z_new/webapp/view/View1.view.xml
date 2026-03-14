@@ -1,0 +1,24 @@
+<mvc:View controllerName="znew.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    	xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+      <VBox class="sapUiSmallMargin" alignItems="Center">
+    
+    
+    <Text text="{oModelData>/greeting}"/>
+    <Button text="Press" press="OnPress"></Button>
+    <ComboBox id="greetingDropdown"
+    selectedKey="{oModel>/greeting}"
+    selectionChange=".onGreetingChange">
+				 <items>
+                <core:Item key="Hello, Welcome!" text="Hello, Welcome!" />
+                <core:Item key="Good Morning!" text="Good Morning!" />
+                <core:Item key="Hi, Have a great day!" text="Hi, Have a great day!" />
+                <core:Item key="Greetings, How are you?" text="Greetings, How are you?" />
+                <core:Item key="Nice to see you!" text="Nice to see you!" />
+            </items>
+    </ComboBox>
+    
+    
+    </VBox>
+</mvc:View>

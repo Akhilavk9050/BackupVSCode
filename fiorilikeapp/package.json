@@ -1,0 +1,11 @@
+{
+  "name": "fiorilikeapp",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "start": "ui5 serve --config ./ui5.yaml --open"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^3.4.0"
+  }
+}

@@ -1,0 +1,12 @@
+<mvc:View controllerName="z2tab.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+  <Input 	id="NumberInput"
+			placeholder="Enter product">
+            </Input>
+            <Button text="Click" press="OnPress"></Button>
+            
+    	
+    </Page>
+</mvc:View>

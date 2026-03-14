@@ -1,0 +1,24 @@
+<mvc:View controllerName="zproduct.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Table items="{prodModel>/TableData}" mode="SingleSelectMaster" selectionChange="onSelectProduct" id="productTable">
+    <columns>
+        <Column><Text text="ProductName" /></Column>
+        <Column><Text text="Price" /></Column>
+    </columns>
+    <ColumnListItem>
+        <cells>
+            <Text text="{prodModel>name}" />
+            <Text text="{prodModel>price}" />
+        </cells>
+    </ColumnListItem>
+</Table>
+<Input placeholder="ProductName"  value="{prodModel>/newproduct/name}"/>
+<Input placeholder="Price" value="{prodModel>/newproduct/price}"  />
+<Button text="Add" press="onAddProduct" />
+<Button text="Update" press="onUpdateProduct" />
+<Button text="Delete" press="onDeleteProduct" />
+
+    </Page>
+</mvc:View>

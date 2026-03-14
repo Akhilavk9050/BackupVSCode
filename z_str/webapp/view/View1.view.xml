@@ -1,0 +1,8 @@
+<mvc:View controllerName="zstr.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Input id="Text" placeholder="Set"/>
+    <Button press="OnP" text="Sentence"/>
+    </Page>
+</mvc:View>

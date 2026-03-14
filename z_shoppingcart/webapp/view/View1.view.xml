@@ -1,0 +1,37 @@
+<mvc:View controllerName="zshoppingcart.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    	  <VBox width="80%" 
+    direction="Column" 
+    id="vbox1" 
+    alignContent="Center" 
+    justifyContent="Center"> 
+    <List id="List" 
+    items="{empModel>/Employees}"
+    width="60%" 
+    includeItemInSelection="true" mode="SingleSelectMaster"> 
+    <items> 
+    <ObjectListItem type="Active" 
+    title="{empModel>FirstName} {empModel>LastName}" 
+    number="{empModel>ID}" 
+    id="EmployeeRow" 
+    press="OnItemPress"/> 
+    </items> 
+    <headerToolbar>     
+    <OverflowToolbar width="100%" id="__toolbar3">        
+    <content>             
+    <Button width="35px" id="CreateBtn" icon="sap-icon://add" press="AddEmployee"/>           
+    <Button width="35px" id="ChangeBtn" icon="sap-icon://edit" press="EditEmployee"/>           
+    <Button type="Transparent" width="35px" id="DeleteBtn" icon="sap-icon://delete" 
+    press="DeleteEmployee"/>          
+    <Button width="35px" id="RefreshBtn" icon="sap-icon://refresh" 
+    press="RefreshEmployees"/>         
+    </content>     
+    </OverflowToolbar> 
+    </headerToolbar> 
+    </List> 
+    
+    </VBox> 
+    </Page>
+</mvc:View>

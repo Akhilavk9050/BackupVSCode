@@ -1,0 +1,36 @@
+{
+  "sap.app": {
+    "id": "com.emc.fin.ap",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": { "version": "0.0.1" }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "com.emc.fin.ap.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    },
+    "dependencies": {
+      "minUI5Version": "1.142.0",
+      "libs": { "sap.m": {} }
+    },
+    "models": {},
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "com.emc.fin.ap.view",
+        "controlId": "idAppConFio",
+        "controlAggregation": "pages",
+        "async": true
+      },
+      "routes": [{ "name": "view1", "pattern": "", "target": "View1" }],
+      "targets": {
+        "View1": { "viewName": "View1", "type": "XML" },
+        "View2": { "viewName": "View2", "type": "XML" }
+      }
+    }
+  }
+}

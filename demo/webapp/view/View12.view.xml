@@ -1,0 +1,78 @@
+<mvc:View controllerName="com.sap.fiori.demo.controller.View12"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="Demo">
+    <f:SimpleForm 
+			editable="true"
+			layout="ResponsiveGridLayout"
+			title="Address"
+			labelSpanXL="3"
+			labelSpanL="3"
+			labelSpanM="3"
+			labelSpanS="12"
+			adjustLabelSpan="false"
+			emptySpanXL="4"
+			emptySpanL="4"
+			emptySpanM="4"
+			emptySpanS="0"
+			columnsXL="1"
+			columnsL="1"
+			columnsM="1"
+			singleContainerFullSize="false" >
+			<f:content>
+				<Label text="Name" />
+				<Input id="name" value="{SupplierName}" />
+				<Label text="Street/No." />
+				<Input value="{Street}">
+				</Input>
+				<Input value="{HouseNumber}">
+                </Input>
+				<Label text="ZIP Code/City" />
+				<Input value="{ZIPCode}">
+                </Input>
+				<Input value="{City}" />
+				<Label text="Country" />
+				
+			</f:content>
+		</f:SimpleForm>
+        	<Table items="{oModelData>/Items}">
+		<columns>
+			<Column
+				width="12em">
+				<Text text="Name" />
+			</Column>
+			<Column>
+            <Text text="Street" />
+			</Column>
+			<Column>
+				<Text text="HouseNumber" />
+			</Column>
+			<Column>
+				<Text text="ZIPCode" />
+			</Column>
+			<Column>
+				<Text text="City" />
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem vAlign="Middle">
+				<cells>
+					
+					<Text
+						text="{oModelData>SupplierName}" />
+					<Text
+						text="{oModelData>Street}" />
+                        <Text
+						text="{oModelData>HouseNumber}" />
+                        <Text
+						text="{oModelData>ZIPCode}" />
+                        <Text
+						text="{oModelData>City}" />
+					
+					
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+    </Page>
+</mvc:View>

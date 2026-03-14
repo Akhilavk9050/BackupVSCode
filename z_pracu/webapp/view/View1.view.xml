@@ -1,0 +1,67 @@
+<mvc:View controllerName="zpracu.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <Table items="{Modelset>/TableData}" mode="SingleSelectMaster" selectionChange=".onSelectRow">
+                <columns>
+                    <Column> 
+                        <Text text="Register No."/>
+                    </Column>
+                    <Column>
+                        <Text text="FirstName"/>
+                    </Column>
+                    <Column>
+                        <Text text="LastName"/>
+                    </Column>
+                    <Column>
+                        <Text text="Date of Birth"/>
+                    </Column>
+                    <Column>
+                        <Text text="Class"></Text>
+                    </Column>
+                    <Column>
+                        <Text text="Grade"></Text>
+                    </Column>
+                </columns>
+                <ColumnListItem  type="Active">
+                    <cells>
+                        <Text text="{Modelset>RegNo}"></Text>
+                        <Text text="{Modelset>FirstName}"></Text>
+                        <Text text="{Modelset>LastName}"></Text>
+                        <Text text="{Modelset>DOB}"></Text>
+                        <Text text="{Modelset>Grade}"></Text>
+                        <Text text="{Modelset>Class}"></Text>
+                    </cells>
+                </ColumnListItem>
+            </Table>
+            <form:SimpleForm>
+                <form:content>
+                    <Label text="Register No."/>
+                    <Input value="{Modelset>/FormData/RegNo}" width="50%"/>
+                    <Label text="FirstName"/>
+                    <Input value="{Modelset>/FormData/FirstName}" width="50%"/>
+                    <Label text="Last Name"/>
+                    <Input value="{Modelset>/FormData/LastName}" width="50%"/>
+                    <Label text="DOB"/>
+                    <DatePicker dateValue="{Modelset>/FormData/DOB}" width="50%"></DatePicker>
+                    <Label text="Grade"/>
+                    <Input value="{Modelset>/FormData/Grade}" width="50%"/>
+                    <Label text="Class"/>
+                    <Input value="{Modelset>/FormData/Class}" width="50%"/>
+                </form:content>
+            </form:SimpleForm>
+        </content>
+        <footer>
+            <Bar>
+                <contentRight>
+                    <Button  text="Add" press="onAdd" type="Emphasized"/>
+                    <Button  text="Update" press="onUpdate" type="Emphasized"/>
+                    <!-- <Button  text="Delete" press="oDeleteEmp" type="Negative"/> -->
+                    <Button text="Reset" press="onReset" type="Emphasized"/>
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

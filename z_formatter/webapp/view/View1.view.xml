@@ -1,0 +1,26 @@
+<mvc:View controllerName="zformatter.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:formatter="zformatter.model.Formatter" >
+    <Page id="page" title="{i18n>title}">
+        <Table id="StudentTable" items="{ModelData>/Students}">
+            <columns>
+                <Column>
+                    <Text text="Name"/>
+                </Column>
+                <Column>
+                    <Text text="Age Group" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <!-- <Text text="{path: 'ModelData>name', formatter: '.formatter.formatName'}" /> -->
+                        <Text text="{parts: [{path: 'ModelData>name'}, {path: 'ModelData>age'}], formatter: '.formatter.formatName'}"/>
+                        <Text text="{ModelData>age}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Page>
+</mvc:View>

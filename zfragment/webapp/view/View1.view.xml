@@ -1,0 +1,10 @@
+<mvc:View controllerName="zfragment.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+      <VBox class="sapUiSmallMargin">
+      <Button text="Open Dialog" press="onOpenDialog" />
+      </VBox>
+
+    </Page>
+</mvc:View>

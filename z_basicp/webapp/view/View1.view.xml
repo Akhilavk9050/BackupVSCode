@@ -1,0 +1,89 @@
+<mvc:View
+    controllerName="zbasicp.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <Label text="UserName" />
+                <Input
+                    value="{form>/UserName}"
+                    placeholder="Enter Name"
+                />
+
+                <Label text="Password" />
+                <Input
+                    value="{form>/Password}"
+                    placeholder="Enter Password"
+                />
+
+                <Label text="ConfirmPassword" />
+                <Input
+                    value="{form>/ConfirmPassword}"
+                    placeholder="ConfirmPassword"
+                />
+                <Label text="Email" />
+                <Input
+                    value="{form>/Email}"
+                    placeholder="Enter Email"
+                />
+                <Label text="Mobile Number" />
+                <Input
+                    value="{form>/MobileNumber}"
+                    placeholder="Enter MobileNumber"
+                />
+                <Label text="Date Of Birth" />
+                <DatePicker
+                    value="{form>/DOB}"
+                    placeholder="Select DOB"
+                />
+                <RadioButtonGroup
+                    id="rbg2"
+                    columns="2"
+                    selectedIndex="0"
+                    class="sapUiMediumMarginBottom"
+                >
+                    <RadioButton
+                        id="RB2-1"
+                        text=" Male"
+                    />
+                    <RadioButton
+                        id="RB2-2"
+                        text="Female"
+                    />
+                    <RadioButton
+                        id="RB2-3"
+                        text="Others"
+                    />
+                </RadioButtonGroup>
+                <Button
+                    text="Save"
+                    press=".onSave"
+                />
+                <RadioButtonGroup
+                    id="rbg2"
+                    columns="2"
+                    selectedIndex="0"
+                    class="sapUiMediumMarginBottom"
+                >
+                    <RadioButton
+                        id="RB2-1"
+                        text=" Male"
+                    />
+                    <RadioButton
+                        id="RB2-2"
+                        text="Female"
+                    />
+                    <RadioButton
+                        id="RB2-3"
+                        text="Others"
+                    />
+                </RadioButtonGroup>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

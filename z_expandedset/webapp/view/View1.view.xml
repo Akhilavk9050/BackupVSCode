@@ -1,0 +1,40 @@
+<mvc:View
+    controllerName="zexpandedset.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <content>
+            <Table
+                id="orderTable"
+                items="{ModelData>/TableData}"
+            >
+                <columns>
+                    <Column>
+                        <Text text="Order ID" />
+                    </Column>
+                    <Column>
+                        <Text text="Customer" />
+                    </Column>
+                    <Column>
+                        <Text text="Employee" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{ModelData>OrderID}" />
+                            <Text text="{ModelData>Customer/CompanyName}" />
+                            <Text
+                                text="{ModelData>Employee/FirstName} {ModelData>Employee/LastName}"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

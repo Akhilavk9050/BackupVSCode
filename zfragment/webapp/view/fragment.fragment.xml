@@ -1,0 +1,12 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Dialog id="simpleDialog" title="Hello Fragment">
+    <Text text="This is a simple fragment dialog!" />
+    <beginButton>
+      <Button text="OK" press="onCloseDialog" />
+    </beginButton>
+  </Dialog>
+
+</core:FragmentDefinition>

@@ -1,0 +1,172 @@
+<mvc:View
+    controllerName="zdynamicpage.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout"
+>
+    <f:DynamicPage
+        id="dynamicPageId"
+        headerExpanded="{/headerExpanded}"
+        toggleHeaderOnTitleClick="{/titleClickable}"
+    >
+        <!-- DynamicPage Title -->
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Payroll Additions and Deductions" />
+                </f:heading>
+
+                <f:expandedContent />
+                <f:snappedContent />
+            </f:DynamicPageTitle>
+        </f:title>
+        <!-- DynamicPage Header -->
+        <f:header>
+            <f:DynamicPageHeader id="IDGenDynamicPageHeader1">
+                <f:content>
+                    <HeaderContainer
+                        id="IDTRVHeaderContainer"
+                        scrollStep="300"
+                        showDividers="false"
+                    />
+                    <HBox
+                        id="IDTRVHCHBOX"
+                        class="SapUiSmallMarginEnd SapUiSmallMarginBottom"
+                    >
+                        <Avatar
+                            id="IDTRAvatar"
+                            src="./test-resources/sap/uxap/images/imageID_275314.png"
+                            class="SapUiMediumMarginEnd sapUiSmallMarginBottom"
+                            displaySize="L"
+                        />
+                        <VBox
+                            id="IDTRVHVBox1"
+                            class="sapUiSmallMarginBottom"
+                        >
+                            <HBox
+                                id="IDTRVHCHBox11"
+                                class="sapUiTinyMarginBottom"
+                                renderType="Bare"
+                            >
+                                <Title
+                                    id="idEmpNameTitle"
+                                    titleStyle="H3"
+                                    text="EmpName"
+                                />
+                            </HBox>
+                            <HBox
+                                id="IDTRVHCHBox12"
+                                class="sapUiTinyMarginBottom"
+                                renderType="Bare"
+                            >
+                                <Title
+                                    id="idEmpNoTitle"
+                                    titleStyle="H3"
+                                    text="EmployeeNo"
+                                />
+                            </HBox>
+                            <HBox
+                                id="IDTRVHCHBox13"
+                                class="sapUiTinyMarginBottom"
+                                renderType="Bare"
+                            >
+                                <Label
+                                    id="idDesignation"
+                                    text="Designation"
+                                    class="sapUiTinyMarginEnd"
+                                />
+                                <Title
+                                    id="idDesignationTitle"
+                                    titleStyle="H5"
+                                    text="Designation"
+                                />
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <Table
+                id="idProductsTable"
+                sticky="HeaderToolbar,ColumnHeaders"
+                inset="false"
+                items="{
+							path: '/ProductCollection',
+							sorter: {
+								path: 'Name'
+							}
+						}"
+                class="sapFDynamicPageAlignContent"
+                width="auto"
+            >
+                <headerToolbar>
+                    <Toolbar>
+                        <Title
+                            text="Products"
+                            level="H2"
+                        />
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column width="12em">
+                        <Text text="Product" />
+                    </Column>
+                    <Column
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                    >
+                        <Text text="Supplier" />
+                    </Column>
+                    <Column
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                        hAlign="End"
+                    >
+                        <Text text="Dimensions" />
+                    </Column>
+                    <Column hAlign="End">
+                        <Text text="Price" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <ObjectIdentifier
+                                title="{Name}"
+                                text="{ProductId}"
+                            />
+                            <Text text="{SupplierName}" />
+                            <Text
+                                text="{Width} x {Depth} x {Height} {DimUnit}"
+                            />
+                            <ObjectNumber
+                                number="{
+											parts:[{path:'Price'},{path:'CurrencyCode'}],
+											type: 'sap.ui.model.type.Currency',
+											formatOptions: {showMeasure: false}
+										}"
+                                unit="{CurrencyCode}"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+        <!-- DynamicPage Footer -->
+        <f:footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button
+                    type="Accept"
+                    text="Accept"
+                />
+                <Button
+                    type="Reject"
+                    text="Reject"
+                />
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

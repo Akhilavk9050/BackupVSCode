@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fiorilikeapp</title>
+    <script id="sap-ui-bootstrap" src="https://ui5.sap.com/resources/sap-ui-core.js"
+      data-sap-ui-libs="sap.m"
+      data-sap-ui-theme="sap_fiori_3"
+      data-sap-ui-async="true"
+      data-sap-ui-resourceroots='{"com.emc.fin.ap":"./"}'>
+    </script>
+    <script>
+      sap.ui.getCore().attachInit(function () {
+        sap.ui.require(["sap/ui/core/ComponentContainer"], function (ComponentContainer) {
+          new ComponentContainer({
+            name: "com.emc.fin.ap",
+            settings: { id: "fiorilikeapp" },
+            height: "100%"
+          }).placeAt("content");
+        });
+      });
+    </script>
+    <style>html, body, #content { height: 100%; margin: 0; }</style>
+  </head>
+  <body class="sapUiBody">
+    <div id="content"></div>
+  </body>
+</html>

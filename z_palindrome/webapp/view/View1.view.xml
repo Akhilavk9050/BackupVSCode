@@ -1,0 +1,8 @@
+<mvc:View controllerName="zpalindrome.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Input placeholder="Enter Sentence" id="Sentence"></Input>
+    <Button text="sentence" press="OnPress"></Button>
+    </Page>
+</mvc:View>

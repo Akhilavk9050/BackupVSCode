@@ -1,0 +1,32 @@
+<mvc:View
+    controllerName="zapprovalapp.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <Table items="{employeeModel>/EmployeeSet}">
+            <headerToolbar>
+                <Toolbar>
+                    <Title text="{employeeList}" />
+                </Toolbar>
+            </headerToolbar>
+            <columns>
+                <Column>
+                    <Text text="{empID}" />
+                </Column>
+                <Column>
+                    <Text text="{empName}" />
+                </Column>
+            </columns>
+            <ColumnListItem>
+                <cells>
+                    <Text text="{employeeModel>EmpID}" />
+                    <Text text="{employeeModel>EmpName}" />
+                </cells>
+            </ColumnListItem>
+        </Table>
+    </Page>
+</mvc:View>

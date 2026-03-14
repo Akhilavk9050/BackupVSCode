@@ -1,0 +1,45 @@
+<mvc:View
+    controllerName="zgptcrud.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <Table
+            id="empTable"
+            items="{/employees}"
+            mode="SingleSelect"
+            selectionChange="onSelect"
+        >
+            <columns>
+                <Column>
+                    <Text text="name" />
+                </Column>
+                <Column>
+                    <Text text="role" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{name}" />
+                        <Text text="{role}" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+        <Input
+            value="{/selected/name}"
+            placeholder="Name"
+        />
+        <Input
+            value="{/selected/role}"
+            placeholder="Role"
+        />
+        <Button text="AddEmployee" press="onAdd" />
+        <Button text="Delete Employee" press="onDelete" />
+
+    </Page>
+</mvc:View>

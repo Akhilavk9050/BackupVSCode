@@ -1,0 +1,8 @@
+<mvc:View controllerName="zgpttasks.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Text text="{name}" />
+    <Button text="Change" press="onChange"></Button>
+    </Page>
+</mvc:View>

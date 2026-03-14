@@ -1,0 +1,10 @@
+<mvc:View controllerName="zlargestnum.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Input id="1" placeholder="number1"></Input>
+     <Input id="2" placeholder="number2"></Input>
+     <Input id="3" placeholder="number3"></Input>
+     <Button text="Result" press="RESULT"></Button>
+    </Page>
+</mvc:View>

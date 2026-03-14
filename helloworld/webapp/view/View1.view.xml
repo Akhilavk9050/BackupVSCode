@@ -1,0 +1,48 @@
+<mvc:View
+    controllerName="helloworld.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <Label
+            text="Tabular suggestions with default configuration."
+            labelFor="productInput"
+        />
+        <Input
+            id="productInput"
+            placeholder="Enter product"
+            showSuggestion="true"
+            showTableSuggestionValueHelp="false"
+            enableTableAutoPopinMode="true"
+            suggestionRows="{oModelData>/ProductCollection}"
+        >
+            <suggestionColumns>
+                <Column>
+                    <Label text="Name" />
+                </Column>
+                <Column hAlign="Center">
+                    <Label text="Product ID" />
+                </Column>
+                <Column hAlign="Center">
+                    <Label text="Supplier Name" />
+                </Column>
+                <Column hAlign="End">
+                    <Label text="Price" />
+                </Column>
+            </suggestionColumns>
+
+            <suggestionRows>
+                <ColumnListItem>
+                    <Text text="{oModelData>Name}" />
+                    <Text text="{oModelData>ProductId}" />
+                    <Text text="{oModelData>SupplierName}" />
+                    <Text text="{oModelData>Price}" />
+                </ColumnListItem>
+            </suggestionRows>
+        </Input>
+    </Page>
+</mvc:View>

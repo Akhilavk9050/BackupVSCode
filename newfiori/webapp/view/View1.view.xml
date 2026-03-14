@@ -1,0 +1,80 @@
+<mvc:View
+    controllerName="newfiori.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <content>
+            <SearchField id="idsearch" />
+            <List id="mylist">
+                <items>
+                    //display data on left and right corners
+                    <DisplayListItem
+                        label="Apple"
+                        value="The best antibiotic in the world"
+                    />
+                    //display data on top and bottom corners with
+                    title, description and icon
+                    <StandardListItem
+                        title="Banana"
+                        description="A yellow fruit great source of potassium"
+                        icon="https://fruitfortheoffice.co.uk/media/.renditions/wysiwyg/42e9as7nataai4a6jcufwg.jpeg"
+                    />
+                    //editable data with input field
+                    <InputListItem>
+                        <HBox>
+                            <Text text="which fruit " />
+                            <Input
+                                width="60%"
+                                value="A citrus fruit rich in vitamin C"
+                            />
+                        </HBox>
+                    </InputListItem>
+
+                    <CustomListItem>
+                        <HBox>
+                            <Text
+                                class="sapUiSmallMarginEnd"
+                                text="Do you want cash on delivery"
+                            />
+                            <Switch />
+                        </HBox>
+                    </CustomListItem>
+                    //used to display the business data in key-value pair
+                    <ObjectListItem
+                        title="Avocado"
+                        intro="A creamy fruit high in healthy fats"
+                        number="1.5$"
+                        numberUnit="per lb"
+                        icon="https://www.healthline.com/hlcmsresource/images/AN_images/avocado-1296x728-feature.jpg"
+                    >
+                        <firstStatus>
+                            <ObjectStatus
+                                text="In Stock"
+                                state="Success"
+                            />
+                        </firstStatus>
+                        <attributes>
+                        <ObjectAttribute text="Creamy texture" ></ObjectAttribute>
+                        </attributes>
+                    </ObjectListItem>
+                    //social media style list item
+                    <FeedListItem
+                        sender="Orange"
+                        timestamp="Today, 10:15 AM"
+                        info="Rich in vitamin C and great for juices"
+                        icon="https://www.collinsdictionary.com/images/full/orange_64736167.jpg"
+                    />
+                    //actionable list item with buttons
+                    <ActionListItem
+                        text="Order Now!!!"
+                        press="onItemAction"
+                    />
+                </items>
+            </List>
+        </content>
+    </Page>
+</mvc:View>

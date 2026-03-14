@@ -1,0 +1,42 @@
+<mvc:View
+    controllerName="ztasklist.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <Table
+            id="Tableitems"
+            items="{/students}"
+            mode="SingleSelect"
+            selectionChange="onSelectionChange"
+        >
+            <columns>
+                <Column>
+                    <Text text="Name" />
+                </Column>
+                <Column>
+                    <Text text="Age" />
+                </Column>
+                <Column>
+                    <Text text="Selected Name:" />
+                </Column>
+                <Column>
+                    <Text text="Selected Age:" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{name}" />
+                        <Text text="{age}" />
+                        <Text text="{/selectedStudent/name}" />
+                        <Text text="{/selectedStudent/age}" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Page>
+</mvc:View>

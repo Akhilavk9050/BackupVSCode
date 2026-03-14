@@ -1,0 +1,81 @@
+<mvc:View controllerName="znewprac.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m" xmlns:myform="sap.ui.layout.form">
+    <Page id="page" title="{i18n>title}">
+    <content>
+    <Table id="_IDGenTable1" items="{empModel>/Employees}" selectionChange="onSelect" mode="SingleSelectLeft" fixedLayout="false">
+                <columns>
+                    <Column >
+                        <Text  text="Employee Id"/>
+                    </Column>
+
+                    <Column >
+                        <Text text="Name"/>
+                    </Column>
+
+                    <Column >
+                        <Text  text="Salary"/>
+                    </Column>
+
+                    <Column >
+                        <Text id="_IDGenText4" text="Age"/>
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem id="_IDGenColumnListItem1">
+                        <cells>
+                            <Text text="{empModel>Id}"/>
+                        </cells>
+
+                        <cells>
+                            <Text  text="{empModel>Name}"/>
+                        </cells>
+
+                        <cells>
+                            <Text  text="{empModel>Salary}"/>
+                        </cells>
+
+                        <cells>
+                            <Text  text="{empModel>Age}"/>
+                        </cells>                   
+                    </ColumnListItem>
+                </items>
+</Table>
+
+        </content>
+        <Title text="Employee Details" class="myformTitle"></Title>
+
+        <myform:SimpleForm id="cMyform" editable="true" >
+           <myform:content>
+
+            <Label   text="Emp_Id"/><Input   id="empId"  value="{empModel>/formData/Emp_Id}" width="50%"/>
+
+            <Label  text="Name"/><Input   id="empName" value="{empModel>/formData/Name}" width="50%"/>
+
+            <Label    text="Salary"/><Input  id="empSalary"  text="{empModel>/formData/Salary}" width="50%"/>
+
+            <Label   text="City"/><Input  id="empCity" text="{empModel>/formData/City}" width="50%"/>
+
+           </myform:content>
+        </myform:SimpleForm>
+     
+        <footer>
+            <Bar >
+                <contentRight>
+
+                   <Button  text="Create" press="oCreateEmpPopup" type="Emphasized"/>
+
+                   <Button  text="Read" press="oSearchEmpPopup" type="Emphasized"/>
+
+                   <Button text="Update" press="oUpdateEmpPopup" type="Emphasized"/>
+
+                    <Button  text="Delete" press="oDeleteEmp" type="Negative"/>
+                      <Button text="UpdateTab" press="oUpdateEmp" type="Emphasized"/>
+
+                </contentRight>
+            </Bar>
+        </footer>
+
+    </Page>
+</mvc:View>

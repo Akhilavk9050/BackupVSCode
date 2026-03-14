@@ -1,0 +1,67 @@
+<mvc:View controllerName="com.sap.fiori.zsplit.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form">
+    <SplitApp>
+        <detailPages>
+            <Page>
+                <content>
+                    <ObjectHeader title="{oModelData>/NewDatainfo/Name}" number="{oModelData>/NewDatainfo/number}" numberUnit="{oModelData>/NewDatainfo/CurrencyCode}" intro="{oModelData>/NewDatainfo/Height}">
+                        <attributes>
+                            <ObjectAttribute text="{oModelData>/NewDatainfo/attributes/0/value}" />
+                            <ObjectAttribute text="{oModelData>/NewDatainfo/attributes/1/value}" />
+                        </attributes>
+                        <statuses>
+                            <ObjectStatus text="{oModelData>/NewDatainfo/statusText}" state="{oModelData>/NewDatainfo/statusState}" />
+                        </statuses>
+                    </ObjectHeader>
+                    <VBox class="sapUiSmallMargin">
+                        <f:SimpleForm id="SimpleFormDisplay471" editable="false" layout="ResponsiveGridLayout" title="Address" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="1" emptySpanL="1" emptySpanM="1" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                            <f:content>
+                                <Label text="Name" />
+                                <Text id="nameText" text="{oModelData>/NewEmpinfo/SupplierName}" />
+                                <Label text="Street/No." />
+                                <Text text="{oModelData>/NewEmpinfo/Street} {oModelData>/NewEmpinfo/HouseNumber}" />
+                                <Label text="ZIP Code/City" />
+                                <Text text="{oModelData>/NewEmpinfo/ZIPCode} {oModelData>/NewEmpinfo/City}" />
+                                <Label text="Country" />
+                                <Text id="countryText" text="{oModelData>/NewEmpinfo/Country}" />
+                            </f:content>
+                        </f:SimpleForm>
+                    </VBox>
+                </content>
+                <footer>
+                    <Toolbar>
+                        <ToolbarSpacer />
+                        <Button text="Accept" type="Accept" press=".onAcceptPress" />
+                        <Button text="Reject" type="Reject" press=".onRejectPress" />
+                    </Toolbar>
+                </footer>
+            </Page>
+        </detailPages>
+        <masterPages>
+            <Page>
+                <SearchField
+			id="searchField"
+			width="100%"
+			placeholder="SearchItems"
+            liveChange="onSearch">
+		</SearchField>
+                <List
+		items="{oModelData>/ProductCollection}"
+		headerText="Products" id="Masterlist">
+                    <ObjectListItem
+			title="{oModelData>Name}"
+			type="Active"
+			press="onListItemPress"
+			number="{oModelData>number}"
+			numberUnit="{oModelData>CurrencyCode}">
+                        <ObjectAttribute text="{oModelData>WeightMeasure} {oModelData>WeightUnit}" />
+                        <ObjectAttribute text="{oModelData>Width} x {oModelData>Depth} x {oModelData>Height} {oModelData>DimUnit}" />
+                    </ObjectListItem>
+                </List>
+            </Page>
+        </masterPages>
+    </SplitApp>
+</mvc:View>

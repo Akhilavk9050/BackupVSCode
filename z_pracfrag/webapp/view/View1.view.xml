@@ -1,0 +1,9 @@
+<mvc:View controllerName="zpracfrag.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+     <VBox class="sapUiSmallMargin">
+    <Button text="Add Product" press="onOpenDialog" />
+  </VBox>
+    </Page>
+</mvc:View>

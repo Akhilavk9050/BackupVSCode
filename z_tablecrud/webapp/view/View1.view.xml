@@ -1,0 +1,43 @@
+<mvc:View
+    controllerName="ztablecrud.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <VBox class="sapUiSmallMargin">
+            <Button
+                text="Add new row"
+                type="Emphasized"
+                press="onAdd"
+            />
+            <Table
+                id="empTable"
+                items="{/employees}"
+                mode="SingleSelectMaster"
+                selectionChange="onChange"
+            >
+                <columns>
+                    <Column>
+                        <Text text="Name" />
+                    </Column>
+                    <Column>
+                        <Text text="City" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{name}" />
+                            <Text text="{city}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+            <Toolbar />
+            <Button text="Delete selected" type="Reject" press="onDelete" />
+        </VBox>
+    </Page>
+</mvc:View>

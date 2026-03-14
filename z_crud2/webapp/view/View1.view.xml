@@ -1,0 +1,39 @@
+<mvc:View controllerName="zcrud2.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <VBox width="80%"
+    direction="Column"
+    id="vbox1"
+    alignContent="Center"
+    justifyContent="Center">
+    <List id="List"
+    items="{empModel>/Employees}" mode="SingleSelectMaster" width="60%">
+    <items>
+    <ObjectListItem 
+    type="Active"
+    title="{empModel>FirstName} {empModel>LastName}"
+    number="{empModel>ID}">
+    </ObjectListItem>
+    </items>
+    <headerToolbar>
+    <OverflowToolbar width="100%">
+    <content>
+    <Button width="35px"  icon="sap-icon://add" press="onAdd"></Button>
+     <Button width="35px"  icon="sap-icon://edit" press="onEdit"></Button>
+      <Button width="35px"   icon="sap-icon://delete" press="onDelete"></Button>
+       <Button width="35px"  icon="sap-icon://refresh"  press="onRefresh"></Button>
+
+    </content>
+    
+    
+    
+    
+    </OverflowToolbar>
+    
+    
+    </headerToolbar>
+    </List>
+    </VBox>
+    </Page>
+</mvc:View>

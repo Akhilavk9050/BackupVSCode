@@ -1,0 +1,311 @@
+<mvc:View
+    controllerName="zpuma.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.uxap"
+    xmlns:core="sap.ui.core"
+>
+    <ObjectPageLayout
+        id="ObjectPageLayout"
+        showAnchorBarPopover="false"
+        upperCaseAnchorBar="false"
+    >
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle>
+                <heading>
+                    <m:Title text="Navigation to sections" />
+                </heading>
+                <snappedTitleOnMobile>
+                    <m:Title text="Navigation to sections" />
+                </snappedTitleOnMobile>
+                <actions>
+                    <m:Button
+                        text="Edit"
+                        type="Emphasized"
+                    />
+                    <m:Button
+                        type="Transparent"
+                        text="Delete"
+                        press="onDelete"
+                    />
+                    <m:Button
+                        type="Transparent"
+                        text="Copy"
+                    />
+                    <m:OverflowToolbarButton
+                        icon="sap-icon://action"
+                        type="Transparent"
+                        text="Share"
+                        tooltip="action"
+                    />
+                </actions>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+        <headerContent>
+            <m:Title
+                text="This example shows how to change the default 
+            behavior in order to be able to navigate to sections instead of 
+            subsections, using the Anchor Bar"
+                titleStyle="H6"
+            />
+        </headerContent>
+        <sections>
+            <ObjectPageSection
+                titleUppercase="false"
+                title="my section"
+            >
+                <subSections>
+                    <ObjectPageSubSection
+                        title="Section 1"
+                        mode="Expanded"
+                        titleUppercase="false"
+                    >
+                        <blocks>
+                            <f:SimpleForm
+                                id="SimpleFormChange354"
+                                editable="true"
+                                layout="ColumnLayout"
+                                title="EmployeeDetail"
+                                columnsM="2"
+                                columnsL="3"
+                            >
+                                <f:content>
+                                    <m:Label text="EmployeeID" />
+                                    <m:Input
+                                        value="{ModelData>/FormData/EmployeeID}"
+                                    />
+                                    <m:Label text="LastName" />
+                                    <m:Input
+                                        value="{ModelData>/FormData/LastName}"
+                                    />
+                                    <m:Label text="FirstName" />
+                                    <m:Input
+                                        value="{ModelData>/FormData/FirstName}"
+                                    />
+                                    <m:Label text="Designation" />
+                                    <m:Input
+                                        value="{ModelData>/FormData/Title}"
+                                    />
+                                    <m:Label text="DateOfBirth" />
+                                    <m:DatePicker
+                                        value="{ModelData>/FormData/BirthDate}"
+                                        placeholder="Enter Date"
+                                    />
+                                    <m:Label text="Age" />
+                                    <m:Input
+                                        value="{ModelData>/FormData/Age}"
+                                    />
+                                    <m:Label text="Address" />
+                                    <m:TextArea
+                                        value="{ModelData>/FormData/Address}"
+                                    />
+                                    <m:Label text="City" />
+                                    <m:Input
+                                        id="myInput"
+                                        placeholder="Choose item..."
+                                        showValueHelp="true"
+                                        valueHelpRequest="onValueHelp"
+                                    />
+                                    <m:Label text="Region" />
+                                    <m:Input
+                                        value="{ModelData>/FormData/Region}"
+                                    />
+                                    <m:Label text="PostalCode" />
+                                    <m:Input
+                                        value="{ModelData>/FormData/PostalCode}"
+                                    />
+                                    <m:Label text="Country" />
+                                    <m:Select
+                                        items="{
+			path: 'ModelData>/TableData'
+			}"
+                                        selectedKey="{ModelData>/FormData/City}"
+                                        change=".onCityChange"
+                                    >
+                                        <core:Item
+                                            key="{ModelData>City}"
+                                            text="{ModelData>City}"
+                                        />
+                                    </m:Select>
+                                    <m:RadioButtonGroup
+                                        id="genderGroup"
+                                        columns="2"
+                                        select="onGenderSelect"
+                                        selectedIndex="{ModelData>/FormData/GenderSelectedIndex}"
+                                    >
+                                        <m:buttons>
+                                            <m:RadioButton
+                                                id="rbMale"
+                                                text="Male"
+                                            />
+                                            <m:RadioButton
+                                                id="rbFemale"
+                                                text="Female"
+                                            />
+                                        </m:buttons>
+                                    </m:RadioButtonGroup>
+                                    <m:Label text="" />
+                                    <m:Button
+                                        text="Reset"
+                                        press="onPressReset"
+                                    />
+                                    <m:Button
+                                        text="Add"
+                                        press="onAdd"
+                                    />
+                                </f:content>
+                            </f:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+            <ObjectPageSection
+                titleUppercase="false"
+                title="my section"
+            >
+                <subSections>
+                    <ObjectPageSubSection
+                        title="Section 2"
+                        mode="Expanded"
+                        titleUppercase="false"
+                    >
+                        <blocks>
+                            <m:Table
+                                items="{ModelData>/TableData}"
+                                mode="SingleSelectMaster"
+                                selectionChange="onSelectRow"
+                            >
+                                <m:columns>
+                                    <m:Column>
+                                        <m:Text text="EmployeeID" />
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="LastName" />
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="FirstName" />
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="Title" />
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="HireDate" />
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="BirthDate" />
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="Age" />
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="Address" />
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="City" />
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="Region" />
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="PostalCode" />
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="Country" />
+                                    </m:Column>
+                                </m:columns>
+                                <m:items>
+                                    <m:ColumnListItem>
+                                        <m:cells>
+                                            <m:Text
+                                                text="{ModelData>EmployeeID}"
+                                            />
+                                            <m:Text
+                                                text="{ModelData>LastName}"
+                                            />
+                                            <m:Text
+                                                text="{ModelData>FirstName}"
+                                            />
+                                            <m:Text text="{ModelData>Title}" />
+                                            <m:Text
+                                                text="{path: 'ModelData>HireDate',type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd-MM-yyyy'}}"
+                                            />
+                                            <m:Text
+                                                text="{path: 'ModelData>BirthDate',type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd-MM-yyyy'}}"
+                                            />
+                                            <m:ObjectStatus
+                                                text="{ModelData>Age}"
+                                                state="{= ${ModelData>Age} >= 30 ? 'Error' : 'Success' }"
+                                            />
+
+                                            <m:Text
+                                                text="{ModelData>Address}"
+                                            />
+                                            <m:Text text="{ModelData>City}" />
+                                            <m:Text text="{ModelData>Region}" />
+                                            <m:Text
+                                                text="{ModelData>PostalCode}"
+                                            />
+                                            <m:Text
+                                                text="{ModelData>Country}"
+                                            />
+                                        </m:cells>
+                                    </m:ColumnListItem>
+                                </m:items>
+                            </m:Table>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+            <ObjectPageSection
+                titleUppercase="false"
+                title="my section"
+            >
+                <subSections>
+                    <ObjectPageSubSection
+                        title="Section 3"
+                        mode="Expanded"
+                        titleUppercase="false"
+                    >
+                        <blocks>
+                            <m:Text text="ABC" />
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+            <ObjectPageSection
+                titleUppercase="false"
+                title="my section"
+            >
+                <subSections>
+                    <ObjectPageSubSection
+                        title="Section 4"
+                        mode="Expanded"
+                        titleUppercase="false"
+                    >
+                        <blocks>
+                            <m:Text text="ABC" />
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+            <ObjectPageSection
+                titleUppercase="false"
+                title="my section"
+            >
+                <subSections>
+                    <ObjectPageSubSection
+                        title="Section 5"
+                        mode="Expanded"
+                        titleUppercase="false"
+                    >
+                        <blocks>
+                            <m:Text text="ABC" />
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>

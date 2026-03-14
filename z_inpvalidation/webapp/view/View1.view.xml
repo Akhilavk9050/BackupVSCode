@@ -1,0 +1,34 @@
+<mvc:View
+    controllerName="zinpvalidation.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <App>
+            <Page title="Simple Validation - One Field">
+                <content>
+                    <VBox
+                        class="sapUiSmallMargin"
+                        width="300px"
+                    >
+                        <Label text="Employee Name" />
+                        <Input
+                            id="empName"
+                            placeholder="Enter Name"
+                        />
+
+                        <Button
+                            text="Save"
+                            type="Emphasized"
+                            press=".onSave"
+                            class="sapUiSmallMarginTop"
+                        />
+                    </VBox>
+                </content>
+            </Page>
+        </App>
+    </Page>
+</mvc:View>

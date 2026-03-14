@@ -1,0 +1,19 @@
+<mvc:View
+    controllerName="taskit.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+    <content>
+       <VBox>
+            <Text text="Welcome to SAPUI5 🎉"/>
+            <Input id="nameInput" placeholder="Enter your name"/>
+            <Button text="Press Me" press=".onPress"/>
+            <Text id="txt" text=""/>
+          </VBox>
+          </content>
+    </Page>
+</mvc:View>

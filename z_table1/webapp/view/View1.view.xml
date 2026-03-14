@@ -1,0 +1,40 @@
+<mvc:View xmlns:form="sap.ui.layout.form" controllerName="ztable1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    	xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form">
+    <Page id="page" title="List of Products">
+    <content>
+    <Table items="{ModelData>/TableData}">
+    <columns>
+    <Column>
+    <Text text="Product Name"></Text>
+    </Column>
+     <Column>
+    <Text text="Description"></Text>
+    </Column>
+     <Column>
+    <Text text="Price"></Text>
+    </Column>
+     </columns>
+     <items>
+     <ColumnListItem >
+      <Text text="{ModelData>ProductName}" />
+              <Text text="{ModelData>QuantityPerUnit}" />
+              <Text text="{ModelData>UnitPrice}" />
+     </ColumnListItem>
+     </items>
+     </Table>
+     <f:SimpleForm  title="Products" editable="true" layout="ResponsiveGridLayout">
+     <Label text="ProductID"></Label>
+     <Input value="{ModelData>/FormData/ProductID}" width="50%"></Input>
+     <Label text="ProductName"></Label>
+     <Input value="{ModelData>/FormData/ProductName}" width="50%"></Input>
+       <Label text="Description"></Label>
+     <Input value="{ModelData>/FormData/QuantityPerUnit}" width="50%"></Input>
+     </f:SimpleForm>
+  	<Button text="Edit" press="onPress" />
+    <Button text="Save" press="onPress" />
+     </content>
+    </Page>
+</mvc:View>

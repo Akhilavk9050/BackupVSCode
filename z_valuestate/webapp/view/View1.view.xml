@@ -1,0 +1,51 @@
+<mvc:View
+    controllerName="zvaluestate.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <content>
+            <VBox>
+                <Input
+                    value="{form>/UserName}"
+                    placeholder="Enter Name"
+                    valueState="{form>/UserNameState}"
+                    valueStateText="{form>/UserNameMsg}"
+                />
+
+                <Input
+                    value="{form>/Password}"
+                    type="Password"
+                    placeholder="Enter Password"
+                    valueState="{form>/PasswordState}"
+                    valueStateText="{form>/PasswordMsg}"
+                />
+
+                <Input
+                    value="{form>/ConfirmPassword}"
+                    type="Password"
+                    placeholder="Confirm Password"
+                    valueState="{form>/ConfirmPasswordState}"
+                    valueStateText="{form>/ConfirmPasswordMsg}"
+                />
+
+                <Input
+                    value="{form>/Email}"
+                    placeholder="Enter Email"
+                    valueState="{form>/EmailState}"
+                    valueStateText="{form>/EmailMsg}"
+                />
+
+                <Input
+                    value="{form>/MobileNumber}"
+                    placeholder="Enter Mobile Number"
+                    valueState="{form>/MobileState}"
+                    valueStateText="{form>/MobileMsg}"
+                />
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

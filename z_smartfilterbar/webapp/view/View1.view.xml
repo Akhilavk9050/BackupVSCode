@@ -1,0 +1,29 @@
+<mvc:View controllerName="zsmartfilterbar.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable">
+    <VBox>
+    <!-- Smart Filter Bar -->
+    <smartFilterBar:SmartFilterBar
+      id="smartFilterBar"
+      entitySet="LineItems"
+      liveMode="false"
+      useToolbar="true"
+      persistencyKey="SmartFilterBar_01"
+      showClearOnFB="true"
+      showGoOnFB="true" />
+
+    <!-- Smart Table -->
+    <smartTable:SmartTable
+      id="smartTable"
+      entitySet="LineItems"
+      tableType="ResponsiveTable"
+      useVariantManagement="true"
+      useTablePersonalisation="true"
+      header="Line Items"
+      smartFilterId="smartFilterBar"
+      persistencyKey="SmartTable_01"
+      enableAutoBinding="true" />
+  </VBox>
+</mvc:View>

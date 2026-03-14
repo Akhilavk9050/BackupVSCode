@@ -1,0 +1,10 @@
+<mvc:View
+    controllerName="newfiori.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="pageView2"
+        title="{i18n>title}"
+    />
+</mvc:View>

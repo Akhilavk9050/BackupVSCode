@@ -1,0 +1,29 @@
+<Dialog  
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core" id="dlgSighting" title="Add Sighting" >
+  <content>
+    <VBox class="sapUiSmallMargin">
+      <Label text="Species" />
+      <Input id="inpSpecies" placeholder="e.g. Elephant" />
+
+      <Label text="Count" />
+      <Input id="inpCount" placeholder="Number seen" type="Number" />
+
+      <Label text="Location" />
+      <Input id="inpLocation" placeholder="Place (e.g. Bandipur)" />
+
+      <Label text="Date" />
+      <DatePicker id="inpDate" valueFormat="yyyy-MM-dd" displayFormat="yyyy-MM-dd" />
+
+      <Label text="Notes (optional)" />
+      <TextArea id="inpNotes" rows="3" />
+    </VBox>
+  </content>
+
+  <beginButton>
+    <Button text="Save" press=".onSaveSighting" />
+  </beginButton>
+  <endButton>
+    <Button text="Cancel" press=".onCancelSighting" />
+  </endButton>
+</Dialog>

@@ -1,0 +1,21 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <SelectDialog
+        id="myDialog"
+        title="Select a Product"
+        items="{ModelData>/ProductCollection}"
+        search="onCitySearch"
+        confirm="onCityConfirm"
+        cancel="onCityCancel"
+    >
+        <StandardListItem
+            title="{ModelData>Name}"
+            description="{ModelData>ProductId}"
+            icon="{ModelData>Product}"
+            iconDensityAware="false"
+            iconInset="false"
+        />
+    </SelectDialog>
+</core:FragmentDefinition>

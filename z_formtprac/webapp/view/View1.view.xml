@@ -1,0 +1,15 @@
+<mvc:View controllerName="zformtprac.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <List items="{ModelData>/Employees}">
+    <StandardListItem 
+    title="{parts:[{path:'ModelData>firstName'},{path:'ModelData>lastName'}], formatter:'.formatter.getFullName'}"
+    description="{path:'ModelData>Phone',formatter:'.formatter.checkPhone'}"
+    icon="sap-icon://employee"
+    iconDensityAware="false"
+    iconInset="false">
+    </StandardListItem>
+    </List>
+    </Page>
+</mvc:View>

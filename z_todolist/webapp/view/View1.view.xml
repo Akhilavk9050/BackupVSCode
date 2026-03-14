@@ -1,0 +1,29 @@
+<mvc:View controllerName="ztodolist.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Table items="{taskModel>/TableData}">
+    <columns>
+    <Column>
+     <Text text="Task"/> 
+    </Column>
+      <Column>
+     <Text text="Status"/> 
+    </Column>
+      <Column>
+     <Text text="Actions"/> 
+    </Column>
+    </columns>
+    <ColumnListItem>
+    <cells> 
+    <Text text="{taskModel>task}" />
+    <Text text="{taskModel>status}" />
+    <Button text="Complete" press="onCompleteTask"/>
+    <Button text="Delete" type="Negative" press="onDeleteTask"/>
+    </cells>
+    </ColumnListItem>
+     </Table>
+     <Input placeholder="Enter Task" value="{taskModel>/newTask}" />
+     <Button text="Add Task" press="onAddTask" />
+    </Page>
+</mvc:View>

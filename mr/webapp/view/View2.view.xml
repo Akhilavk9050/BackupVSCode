@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true"
+>
+    <Page title="View 2">
+        <content>
+            <Text text="This is View 2" />
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,42 @@
+<mvc:View controllerName="com.sap.fiori.newproject.controller.newView1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m" 	
+    xmlns:core="sap.ui.core" 
+    xmlns:l="sap.ui.layout" 	
+    xmlns:f="sap.ui.layout.form">
+    <Page id="page">
+    	<VBox class="sapUiSmallMargin">
+		<f:SimpleForm id="SimpleFormChange354"
+			editable="true"
+			layout="ResponsiveGridLayout"
+            title="Login"
+            labelSpanXL="5"
+			labelSpanL="5"
+			labelSpanM="5"
+			labelSpanS="12"
+			adjustLabelSpan="false"
+			emptySpanXL="5"
+			emptySpanL="5"
+			emptySpanM="5"
+			emptySpanS="5"
+			columnsXL="1"
+			columnsL="1"
+			columnsM="1"
+			singleContainerFullSize="false" >
+			<f:content>
+				<Label text="Username" />
+				<Input placeholder="Enter Username" value="{oModelData>/username}"/>
+				<Label text="Password" />
+				<Input placeholder="Enter Password"   value="{oModelData>/Password}">
+				</Input>
+			</f:content>
+		</f:SimpleForm>
+        </VBox>
+        <Bar id="bar0" design="Header">
+        <contentMiddle>
+        <Button text="Submit" width="100px" type="Accept" press="slogin" />
+        <Button text="Reject" width="100px" type="Reject"/>
+        </contentMiddle>
+        </Bar>
+        </Page>
+        </mvc:View>

@@ -1,0 +1,41 @@
+<mvc:View
+    controllerName="zdelete.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="Delete App"
+    >
+        <VBox class="SapUiSmallMargin">
+            <Table
+                id="empTable"
+                items="{/employees}"
+                mode="SingleSelectMaster"
+                selectionChange="onSelect"
+            >
+                <columns>
+                    <Column>
+                        <Text text="Name" />
+                    </Column>
+                    <Column>
+                        <Text text="City" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{name}" />
+                            <Text text="{city}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+            <Button
+                text="Delete Selected"
+                type="Reject"
+                press="onDelete"
+            />
+        </VBox>
+    </Page>
+</mvc:View>

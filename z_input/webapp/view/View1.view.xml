@@ -1,0 +1,109 @@
+<mvc:View
+    controllerName="zinput.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <content>
+            <l:VerticalLayout
+                class="sapUiContentPadding"
+                width="100%"
+            >
+                <Input
+                    value="10"
+                    description="PC"
+                    width="100px"
+                    fieldWidth="60%"
+                    class="sapUiSmallMarginBottom"
+                />
+                <Input
+                    value="220"
+                    description="EUR / 5 pieces"
+                    width="200px"
+                    fieldWidth="60px"
+                    class="sapUiSmallMarginBottom"
+                />
+                <Input
+                    value="220.00"
+                    description="EUR"
+                    width="250px"
+                    fieldWidth="80%"
+                    showClearIcon="true"
+                    class="sapUiSmallMarginBottom"
+                />
+                <Input
+                    value="007"
+                    description="Bastian Schweinsteiger"
+                    width="300px"
+                    fieldWidth="50px"
+                    class="sapUiSmallMarginBottom"
+                />
+                <Input
+                    value="EDP_LAPTOP"
+                    ariaDescribedBy="descriptionNodeId"
+                    description="IT Laptops"
+                    width="400px"
+                    fieldWidth="75%"
+                    class="sapUiSmallMarginBottom"
+                />
+                <core:InvisibleText
+                    id="descriptionNodeId"
+                    text="Additional input description refferenced by aria-describedby."
+                />
+                <Label
+                    text="Password"
+                    labelFor="passwordInput"
+                />
+                <Input
+                    id="passwordInput"
+                    type="Password"
+                    placeholder="Enter password"
+                />
+                <Label
+                    text="Number"
+                    labelFor="inputNumber"
+                />
+                <Input
+                    id="inputNumber"
+                    type="Number"
+                    placeholder="Enter a number"
+                    class="sapUiSmallMarginBottom"
+                />
+                <Label
+                    text="Product with Value Help"
+                    labelFor="InputValueHelp"
+                />
+                <Input
+                    id="InputValueHelp"
+                    class="sapUiSmallMarginBottom"
+                    type="Text"
+                    placeholder="Enter product"
+                    enabled="true"
+                    editable="true"
+                    showValueHelp="true"
+                    valueHelpRequest="handleValueHelp"
+                    suggestionItemSelected="onSuggestionItemSelected"
+                    showSuggestion="true"
+                >
+                    <suggestionItems>
+                        <core:ListItem
+                            key="{ModelData>Productid}"
+                            text="{ModelData>Name}"
+                        />
+                    </suggestionItems>
+                </Input>
+
+                <Label
+                    text="Selected Key"
+                    labelFor="selectedKey"
+                />
+                <Text id="selectedKeyIndicator" />
+            </l:VerticalLayout>
+        </content>
+    </Page>
+</mvc:View>

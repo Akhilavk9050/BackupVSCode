@@ -1,0 +1,80 @@
+<mvc:View
+    controllerName="com.sap.empset.zempset.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="Employee Master Details"
+    >
+        <content>
+                 <HBox class="sapUiSmallMarginBottom">
+
+    <Button
+        text="Add Employee"
+        press="onAddEmployee"
+        type="Emphasized"/>
+
+    <Button
+        text="Delete Employee"
+        press="onDeleteEmployee"
+        type="Negative"
+        class="sapUiTinyMarginBegin"/>
+
+</HBox>
+            <Table
+            id="employeeTable"
+                items="{/employees}"
+                mode="SingleSelect"
+             
+            >
+                <columns>
+                    <Column>
+                        <Text text="Id" />
+                    </Column>
+                    <Column>
+                        <Text text="Name" />
+                    </Column>
+                    <Column>
+                        <Text text="Role" />
+                    </Column>
+                    <Column>
+                        <Text text="Salary" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem
+                        type="Active"
+                        press="onSelect"
+                    >
+                        <cells>
+                            <Text text="{id}" />
+                            <Text text="{name}" />
+                            <Text text="{role}" />
+                            <Text text="{salary}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+            <VBox
+                binding="{/selectedEmployee}"
+                class="sapUiSmallMarginTop"
+            >
+                <Title text="Selected Employee Details" />
+
+                <Label text="ID" />
+                <Text text="{id}" />
+
+                <Label text="Name" />
+                <Text text="{name}" />
+
+                <Label text="Role" />
+                <Text text="{role}" />
+
+                <Label text="Salary" />
+                <Text text="{salary}" />
+            </VBox>
+   
+        </content>
+    </Page>
+</mvc:View>

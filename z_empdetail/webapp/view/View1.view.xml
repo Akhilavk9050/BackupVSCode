@@ -1,0 +1,16 @@
+<mvc:View controllerName="zempdetail.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+     <VBox class="sapUiSmallMargin">
+      <Input placeholder="Name" value="{/newEmployee/name}" />
+      <Input placeholder="Position" value="{/newEmployee/position}" />
+      <Input placeholder="Salary" type="Number" value="{/newEmployee/salary}" />
+      <Button text="Add Employee" press="onAddEmployee" />
+      <Input placeholder="Search by name" liveChange="onSearch" />
+    </VBox>
+    <List id="employeeList" items="{/employees}" mode="Delete" delete="onDelete">
+      <StandardListItem title="{name}" description="{position} - ₹{salary}" />
+    </List>
+    </Page>
+</mvc:View>

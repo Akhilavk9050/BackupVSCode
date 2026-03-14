@@ -1,0 +1,24 @@
+<mvc:View controllerName="zcrudgptprac.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <VBox class="sapUiMediumMargin">
+
+            <Label text="Name"/>
+            <Input
+                id="nameInput"
+                placeholder="Enter Name"/>
+
+            <Label text="City"/>
+            <Input
+                id="cityInput"
+                placeholder="Enter City"/>
+
+            <Button
+                text="Add"
+                type="Emphasized"
+                press="onAdd"/>
+
+        </VBox>
+    </Page>
+</mvc:View>

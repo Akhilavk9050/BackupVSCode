@@ -1,0 +1,87 @@
+<mvc:View
+    controllerName="ztableproperties.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <Toolbar>
+            <Title text="Product List" />
+            <ToolbarSpacer />
+            <!-- pushes next controls to the right -->
+            <Button
+                text="Add"
+                press=".onAdd"
+            />
+            <Button
+                text="Delete"
+                press=".onDelete"
+            />
+        </Toolbar>
+        <!-- <subHeader>
+            <Toolbar>
+                <Breadcrumbs id="breadcrumbsStatic">
+                    <links>
+                        <Link
+                            text="Home"
+                            press=".onCrumbPress"
+                            href="#/home"
+                        />
+                        <Link
+                            text="Products"
+                            press=".onCrumbPress"
+                            href="#/products"
+                        />
+                        <Link
+                            text="Electronics"
+                            press=".onCrumbPress"
+                            href="#/products/electronics"
+                        />
+                    </links>
+                </Breadcrumbs>
+            </Toolbar>
+        </subHeader> -->
+        <Table
+            id="myTable"
+            inset="true"
+            headerText="Products"
+        >
+            <headerToolbar>
+                <OverflowToolbar>
+                    <Title
+                        text="Products"
+                        level="H2"
+                    />
+                    <ToolbarSpacer />
+                    <CheckBox
+                        text="Fixed Layout"
+                        selected="true"
+                        select="onCheckBoxSelect"
+                    />
+                    <Button
+                        text="Open Dialog"
+                        press="onOpenPressed"
+                    />
+                    <Button text="Close Dialog" />
+                    <Button text="End Dialog" />
+                    <Button text=" Dialog" />
+                    <Button text="Dialog1" />
+                    <Button text="Dialog2" />
+                    <Button text="Dialog3" />
+                    <Button text="Dialog4" />
+                    <Button text="Dialog4" />
+                    <Button text="Dialog4" />
+                    <Button text="Dialog4" />
+                    <Button text="Dialog4" />
+                    <Button text="Dialog4" />
+
+                    <!-- other buttons -->
+                </OverflowToolbar>
+            </headerToolbar>
+
+            <!-- define columns/items here -->
+        </Table>
+    </Page>
+</mvc:View>

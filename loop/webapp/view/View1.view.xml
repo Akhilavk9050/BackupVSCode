@@ -1,0 +1,32 @@
+<mvc:View xmlns:table="sap.ui.mdc.table" controllerName="loop.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    	xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+   <VBox>
+   <Button text="Load Empolyees" press=".onLoadEmployees"></Button>
+   <Table id="idEmployeeTable" class="sapUiSmallMargin" headerText="Employee List" 
+    items="{oModelData>/Employees}">
+   <columns>
+   <Column>
+   <Text text="ID"/>
+   </Column>
+    <Column>
+   <Text text="Name"/>
+   </Column>
+    <Column>
+   <Text text="Department"/>
+   </Column>
+   </columns>
+     <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{oModelData>ID}"/>
+                        <Text text="{oModelData>Name}"/>
+                        <Text text="{oModelData>Department}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+</Table>
+   </VBox>
+
+</mvc:View>

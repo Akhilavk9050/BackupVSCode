@@ -1,0 +1,36 @@
+<mvc:View controllerName="com.sap.fiori.ztestcrud.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Toolbar>
+            <Title text="Employee List" />
+            <ToolbarSpacer />
+            <Button text="Add" press="onAdd"/>
+        </Toolbar>
+
+        <Table id="employeeTable" items="{empModel>/Employees}">
+            <columns>
+                <Column><Text text="ID"/></Column>
+                <Column><Text text="Name"/></Column>
+                <Column><Text text="Age"/></Column>
+                <Column><Text text="Department"/></Column>
+                <Column><Text text="Actions"/></Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{empModel>id}" />
+                        <Input value="{empModel>name}" liveChange="onEdit"/>
+                        <Input value="{empModel>age}" type="Number" liveChange="onEdit"/>
+                        <Input value="{empModel>department}" liveChange="onEdit"/>
+                        <Button text="Delete" type="Reject" press="onDelete"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </VBox>
+    </content>
+    </Page>
+</mvc:View>

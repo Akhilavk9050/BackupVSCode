@@ -1,0 +1,21 @@
+<mvc:View controllerName="zemp.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Table items="{empModel>/TableData}">
+    <columns>
+        <Column><Text text="Name" /></Column>
+        <Column><Text text="Department" /></Column>
+    </columns>
+    <ColumnListItem>
+        <cells>
+            <Text text="{empModel>Name}" />
+            <Text text="{empModel>Department}" />
+        </cells>
+    </ColumnListItem>
+</Table>
+<Input placeholder="Enter Name" value="{empModel>/newEmployee/Name}" />
+<Input placeholder="Enter Department" value="{empModel>/newEmployee/Department}" />
+<Button text="Add Employee" press="onAddEmployee" />
+    </Page>
+</mvc:View>

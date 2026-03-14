@@ -1,0 +1,47 @@
+<mvc:View
+    controllerName="zchart.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+    displayBlock="true"
+>
+  <Page
+        id="page"
+        title="{i18n>title}"
+    >
+    <content>
+     
+      <VBox>
+       <Title text="Pavan" />
+      <Title text="Kulkarni" />
+      <viz:VizFrame
+        id="idColumnChart"
+        width="100%"
+        height="400px"
+        vizType="column"
+        uiConfig="{applicationSet:'fiori'}">
+
+        <!-- Dataset -->
+        <viz:dataset>
+          <viz.data:FlattenedDataset data="{chartModel>/salesData}">
+            <viz.data:dimensions>
+              <viz.data:DimensionDefinition name="Month" value="{chartModel>month}" />
+            </viz.data:dimensions>
+            <viz.data:measures>
+              <viz.data:MeasureDefinition name="Sales" value="{chartModel>sales}" />
+            </viz.data:measures>
+          </viz.data:FlattenedDataset>
+        </viz:dataset>
+
+        <!-- Feeds -->
+        <viz:feeds>
+          <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Sales" />
+          <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Month" />
+        </viz:feeds>
+      </viz:VizFrame>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

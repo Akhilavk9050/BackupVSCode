@@ -1,0 +1,38 @@
+<mvc:View controllerName="zformatterprac.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Table items="{ModelData>/Products}">
+    <columns>
+    <Column>
+    <Text  text="Product Name"></Text>
+    </Column>
+    <Column>
+    <Text  text="Stock Available"></Text>
+    </Column>
+ </columns>
+ <items>
+ <ColumnListItem >
+ <cells>
+ <Text text="{ModelData>ProductName}">
+ </Text>
+ <ObjectStatus 
+ text="{path:'ModelData>Stock',formatter:'.formatter.getStockText'}"
+ state="{path:'ModelData>Stock',formatter:'.formatter.getValueState'}">
+ 
+ </ObjectStatus>
+ </cells>
+ 
+ </ColumnListItem>
+ </items>
+    
+    
+    
+    
+    
+    
+    
+    
+    </Table>
+    </Page>
+</mvc:View>

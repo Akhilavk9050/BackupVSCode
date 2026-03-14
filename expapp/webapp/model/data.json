@@ -1,0 +1,24 @@
+{
+  "Sightings": [
+    { "id": 1, "species": "Elephant", "count": 3, "location": "Bandipur", "date": "2025-01-12", "notes": "Near waterhole" },
+    { "id": 2, "species": "Tiger", "count": 1, "location": "Kaziranga", "date": "2025-02-08", "notes": "Adult male walking alone" },
+    { "id": 3, "species": "Peacock", "count": 5, "location": "Mysuru Forest", "date": "2025-01-20", "notes": "" },
+    { "id": 4, "species": "Deer", "count": 12, "location": "Mudumalai", "date": "2025-01-30", "notes": "Group sighting" },
+    { "id": 5, "species": "Leopard", "count": 1, "location": "Nagarhole", "date": "2025-02-01", "notes": "Seen at dusk" },
+    { "id": 6, "species": "Wild Boar", "count": 4, "location": "Bandipur", "date": "2025-01-25", "notes": "" },
+    { "id": 7, "species": "Black Panther", "count": 1, "location": "Kabini", "date": "2025-02-05", "notes": "Rare sighting" },
+    { "id": 8, "species": "Elephant", "count": 6, "location": "Wayanad", "date": "2025-02-11", "notes": "Family herd" },
+    { "id": 9, "species": "Sloth Bear", "count": 2, "location": "Dandeli", "date": "2025-01-18", "notes": "" },
+    { "id": 10, "species": "Sambar Deer", "count": 8, "location": "Ooty", "date": "2025-02-03", "notes": "Grazing near road" },
+    { "id": 11, "species": "Gaur", "count": 5, "location": "Mudumalai", "date": "2025-01-27", "notes": "" },
+    { "id": 12, "species": "Monkey", "count": 15, "location": "Coorg", "date": "2025-02-09", "notes": "Very active troop" },
+    { "id": 13, "species": "Peacock", "count": 9, "location": "Ranganathittu", "date": "2025-01-14", "notes": "" },
+    { "id": 14, "species": "Tiger", "count": 1, "location": "Bandhavgarh", "date": "2025-02-07", "notes": "Resting near a rock" },
+    { "id": 15, "species": "Leopard", "count": 1, "location": "Biligiri Hills", "date": "2025-02-10", "notes": "" },
+    { "id": 16, "species": "Python", "count": 1, "location": "Agumbe", "date": "2025-01-22", "notes": "Near stream" },
+    { "id": 17, "species": "Crocodile", "count": 2, "location": "Kabini Backwaters", "date": "2025-02-02", "notes": "" },
+    { "id": 18, "species": "Fox", "count": 1, "location": "Bannerghatta", "date": "2025-01-23", "notes": "" },
+    { "id": 19, "species": "Hornbill", "count": 3, "location": "Dandeli", "date": "2025-01-19", "notes": "Flying across trees" },
+    { "id": 20, "species": "Elephant", "count": 10, "location": "Thekkady", "date": "2025-02-06", "notes": "Large herd near lake" }
+  ]
+}

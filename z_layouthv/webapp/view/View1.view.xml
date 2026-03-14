@@ -1,0 +1,56 @@
+<mvc:View
+    controllerName="zlayouthv.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+>
+    <Page
+        id="page"
+        title="Employee Form"
+    >
+        <content>
+            <form:SimpleForm
+                id="empForm"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                title="Employee Details"
+            >
+                <form:content>
+                    <Label text="Name" />
+                    <Input
+                        value="{form>/Name}"
+                        placeholder="Enter Name"
+                    />
+                    <Label text="Email" />
+                    <Input
+                        value="{form>/Email}"
+                        placeholder="Enter Email"
+                    />
+                    <Label text="Mobile" />
+                    <Input
+                        value="{form>/Mobile}"
+                        placeholder="Enter Mobile Number"
+                    />
+                    <Label text="Department" />
+                    <Input
+                        value="{form>/Department}"
+                        placeholder="Enter Department"
+                    />
+
+                    <HBox>
+                        <Button
+                            text="Save"
+                            type="Emphasized"
+                            press=".onSave"
+                        />
+                        <Button
+                            text="Cancel"
+                            class="sapUiTinyMarginBegin"
+                            press=".onCancel"
+                        />
+                    </HBox>
+                </form:content>
+            </form:SimpleForm>
+        </content>
+    </Page>
+</mvc:View>

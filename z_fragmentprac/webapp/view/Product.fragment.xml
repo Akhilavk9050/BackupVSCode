@@ -1,0 +1,17 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+  <Dialog id="productDialog" title="Product Details">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Label text="Product:" />
+        <Text id="productName" />
+        <Label text="Price:" />
+        <Text id="productPrice" />
+      </VBox>
+    </content>
+    <endButton>
+      <Button text="Close" press="onDialogClose" />
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

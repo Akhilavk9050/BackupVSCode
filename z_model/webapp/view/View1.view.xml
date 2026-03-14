@@ -1,0 +1,14 @@
+<mvc:View controllerName="zmodel.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Label text="Product Name"></Label>
+    <Input value="{oModel>/newproduct/name}" placeholder="Enter Name"/>
+     <Label text="Price"></Label>
+    <Input value="{oModel>/newproduct/price}" placeholder="Enter Price"/>
+    <Button text="Add Product" press="onAdd" class="sapUiSmallMarginTop"></Button>
+    <List items="{oModel>/products}" mode="Delete" delete="onDelete">
+    <StandardListItem title="{oModel>name}" description="{oModel>price}"></StandardListItem>
+    </List>
+    </Page>
+</mvc:View>

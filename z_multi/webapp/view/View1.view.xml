@@ -1,0 +1,9 @@
+<mvc:View controllerName="zmulti.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Input id="num1" placeholder="Enter Number"></Input>
+    <Input id="num2" placeholder="Enter Number"></Input>
+    <Button text="Result" press="NumRes"/>
+    </Page>
+</mvc:View>

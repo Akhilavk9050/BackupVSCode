@@ -1,0 +1,89 @@
+<mvc:View
+    controllerName="zbox.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <App>
+        <Page title="Employees Example - Different Classes">
+            <content>
+                <!-- Outer HBox to hold employees -->
+                <HBox
+                    alignItems="Start"
+                    class="sapUiSmallMargin"
+                >
+                    <!-- Employee 1 with red border -->
+                    <HBox
+                        alignItems="Center"
+                        class="employeeBoxBlue sapUiSmallMarginEnd"
+                    >
+                        <Image
+                            src="sap-icon://person-placeholder"
+                            width="100px"
+                            height="100px"
+                            class="sapUiSmallMarginEnd"
+                        />
+                        <VBox>
+                            <Text
+                                text="Employee ID: E12345"
+                                class="sapUiSmallMarginBottom"
+                            />
+                            <Text
+                                text="Name: Akhila Kulkarni"
+                                class="sapUiSmallMarginBottom"
+                            />
+                            <Text text="Department: Payroll" />
+                        </VBox>
+                    </HBox>
+
+                    <!-- Employee 2 with green background -->
+                    <HBox
+                        alignItems="Center"
+                        class="employeeBoxGreen sapUiSmallMarginEnd"
+                    >
+                        <Image
+                            src="sap-icon://person-placeholder"
+                            width="100px"
+                            height="100px"
+                            class="sapUiSmallMarginEnd"
+                        />
+                        <VBox>
+                            <Text
+                                text="Employee ID: E67890"
+                                class="sapUiSmallMarginBottom"
+                            />
+                            <Text
+                                text="Name: Pavankumar"
+                                class="sapUiSmallMarginBottom"
+                            />
+                            <Text text="Department: HR" />
+                        </VBox>
+                    </HBox>
+
+                    <!-- Employee 3 with blue border -->
+                    <HBox
+                        alignItems="Center"
+                        class="employeeBoxBlue"
+                    >
+                        <Image
+                            src="sap-icon://person-placeholder"
+                            width="100px"
+                            height="100px"
+                            class="sapUiSmallMarginEnd"
+                        />
+                        <VBox>
+                            <Text
+                                text="Employee ID: E11111"
+                                class="sapUiSmallMarginBottom"
+                            />
+                            <Text
+                                text="Name: John Doe"
+                                class="sapUiSmallMarginBottom"
+                            />
+                            <Text text="Department: IT" />
+                        </VBox>
+                    </HBox>
+                </HBox>
+            </content>
+        </Page>
+    </App>
+</mvc:View>

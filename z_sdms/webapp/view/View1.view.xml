@@ -1,0 +1,66 @@
+<mvc:View xmlns:form="sap.ui.layout.form" controllerName="com.sap.fiori.sdms.zsdms.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <Table items="{StudentModel>/TableData}" mode="SingleSelectMaster" selectionChange="onSelectRow">
+                <columns>
+                    <Column>
+                        <Text text="Regester No."></Text>
+                    </Column>
+                    <Column>
+                        <Text text="First Name"></Text>
+                    </Column>
+                    <Column>
+                        <Text text="Last Name"></Text>
+                    </Column>
+                    <Column>
+                        <Text text="Date of Birth"></Text>
+                    </Column>
+                    <Column>
+                        <Text text="Class"></Text>
+                    </Column>
+                    <Column>
+                        <Text text="Grade"></Text>
+                    </Column>
+                </columns>
+                <ColumnListItem type="Active">
+                    <cells>
+                        <Text text="{StudentModel>RegNo}"></Text>
+                        <Text text="{StudentModel>FirstName}"></Text>
+                        <Text text="{StudentModel>LastName}"></Text>
+                        <Text text="{StudentModel>DOB}"></Text>
+                        <Text text="{StudentModel>Grade}"></Text>
+                        <Text text="{StudentModel>Class}"></Text>
+                    </cells>
+                </ColumnListItem>
+            </Table>
+            <form:SimpleForm>
+                <form:content>
+                    <Label text="Register No."></Label>
+                    <Input value="{StudentModel>/FormData/RegNo}"></Input>
+                    <Label text="First Name"></Label>
+                    <Input value="{StudentModel>/FormData/FirstName}"></Input>
+                    <Label text="Last Name"></Label>
+                    <Input value="{StudentModel>/FormData/LastName}"></Input>
+                    <Label text="DOB"></Label>
+                    <DatePicker dateValue="{StudentModel>/FormData/DOB}"></DatePicker>
+                    <Label text="Grade"></Label>
+                    <Input value="{StudentModel>/FormData/Grade}"></Input>
+                    <Label text="Class"></Label>
+                    <Input value="{StudentModel>/FormData/Class}"></Input>
+                </form:content>
+            </form:SimpleForm>
+             </content>
+            <footer>
+            <Bar >
+                <contentRight>
+                   <Button  text="Add" press="onAdd" type="Emphasized"/>
+                   <Button  text="Update" press="onUpdate" type="Emphasized"/>
+                    <!-- <Button  text="Delete" press="oDeleteEmp" type="Negative"/> -->
+                   <Button text="Reset" press="onReset" type="Emphasized"/>
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

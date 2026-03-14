@@ -1,0 +1,16 @@
+<mvc:View controllerName="zevenodd.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Input
+			id="numberinput"
+			placeholder="Enter Input"
+			type="Number">
+			 
+		</Input>
+          <Button text="Check Even or Odd"
+                press=".onCheckEvenOdd"/>
+
+
+    </Page>
+</mvc:View>
